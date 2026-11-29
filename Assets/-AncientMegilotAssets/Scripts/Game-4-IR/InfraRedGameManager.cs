@@ -42,11 +42,6 @@ public class InfraRedGameManager : MonoBehaviour
     private bool _exposureReady;
 
 
-    private void Start()
-    {
-        RestartGame();
-    }
-
     public void RestartGame()
     {
         _state = ScanState.Selecting;

@@ -537,7 +537,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6295458441021041238}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: InfraRedGameManager, Assembly-CSharp
         m_MethodName: SelectScroll
         m_Mode: 3
@@ -934,7 +934,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2722729630092806891}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -942,7 +942,7 @@ RectTransform:
   - {fileID: 3604350659569611804}
   - {fileID: 1183651485416149791}
   - {fileID: 6767567793756801799}
-  m_Father: {fileID: 5194309923395865828}
+  m_Father: {fileID: 5369829088367442359}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1691,7 +1691,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4136414069778016321}
-  m_Father: {fileID: 5194309923395865828}
+  m_Father: {fileID: 5369829088367442359}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -1736,6 +1736,77 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &4697371397927505932
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5369829088367442359}
+  - component: {fileID: 8795172897789882919}
+  m_Layer: 5
+  m_Name: Scan Gameplay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5369829088367442359
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4697371397927505932}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6231489051388233134}
+  - {fileID: 1902365084538377288}
+  - {fileID: 5694874504548550016}
+  - {fileID: 2316384132941837733}
+  m_Father: {fileID: 5194309923395865828}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8795172897789882919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4697371397927505932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef99868212be0b548a5a4330b20fb69b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfraRedGameManager
+  scrolls:
+  - {fileID: 11400000, guid: 9972d5817aad66f4dba2c14a05f57166, type: 2}
+  scanInput: {fileID: 4650546793314344729}
+  scrollImage: {fileID: 6857682695012945101}
+  instructionText: {fileID: 5348134140409536217}
+  stageCheckmarks:
+  - {fileID: 5775620010092784858}
+  - {fileID: 1884568243393887639}
+  - {fileID: 3165857161344328628}
+  - {fileID: 6738098209000515132}
+  selectionPrompt: {fileID: 226496052635401655}
+  scanControls: {fileID: 2680786665845516849}
+  winPanel: {fileID: 4578138833369897065}
+  scrollSelectionButtons:
+  - {fileID: 934137377153643336}
+  confirmationDuration: 0.5
+  onScrollCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &5775620010092784858
 GameObject:
   m_ObjectHideFlags: 0
@@ -2701,7 +2772,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6295458441021041238}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: InfraRedGameManager, Assembly-CSharp
         m_MethodName: RestartGame
         m_Mode: 1
@@ -2719,7 +2790,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 5194309923395865828}
+    m_TransformParent: {fileID: 5369829088367442359}
     m_Modifications:
     - target: {fileID: 514903152976778475, guid: 55f4ffb265eeda646ba7309a9d17145d, type: 3}
       propertyPath: m_Pivot.x
@@ -2771,15 +2842,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 514903152976778475, guid: 55f4ffb265eeda646ba7309a9d17145d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 514903152976778475, guid: 55f4ffb265eeda646ba7309a9d17145d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 514903152976778475, guid: 55f4ffb265eeda646ba7309a9d17145d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 514903152976778475, guid: 55f4ffb265eeda646ba7309a9d17145d, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -2857,7 +2928,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 5194309923395865828}
+    m_TransformParent: {fileID: 5369829088367442359}
     m_Modifications:
     - target: {fileID: 1699674968806175669, guid: 94de5144ca18e73488b1c9c46bf96d95, type: 3}
       propertyPath: useArduino
@@ -2917,15 +2988,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5583043230347426020, guid: 94de5144ca18e73488b1c9c46bf96d95, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5583043230347426020, guid: 94de5144ca18e73488b1c9c46bf96d95, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5583043230347426020, guid: 94de5144ca18e73488b1c9c46bf96d95, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5583043230347426020, guid: 94de5144ca18e73488b1c9c46bf96d95, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -3794,16 +3865,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2253334693199979920, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6231489051388233134}
-    - targetCorrespondingSourceObject: {fileID: 2253334693199979920, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1902365084538377288}
-    - targetCorrespondingSourceObject: {fileID: 2253334693199979920, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5694874504548550016}
-    - targetCorrespondingSourceObject: {fileID: 2253334693199979920, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2316384132941837733}
+      addedObject: {fileID: 5369829088367442359}
     - targetCorrespondingSourceObject: {fileID: 23625944465951203, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
       insertIndex: 0
       addedObject: {fileID: 4477737134812082838}
@@ -3814,9 +3876,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8466408465646495452, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
       insertIndex: 1
       addedObject: {fileID: 864508622199303463}
-    - targetCorrespondingSourceObject: {fileID: 8466408465646495452, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
-      insertIndex: 2
-      addedObject: {fileID: 6295458441021041238}
   m_SourcePrefab: {fileID: 100100000, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
 --- !u!114 &472296209313515926 stripped
 MonoBehaviour:
@@ -3860,37 +3919,6 @@ MonoBehaviour:
   _sideHeaderYellowTextObj: {fileID: 6181435802166452017}
   _sideOptionSelectPrefab: {fileID: 3635286027992644752, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
   _gameMainPrefab: {fileID: 2462957758954835880}
---- !u!114 &6295458441021041238
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2462957758954835880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef99868212be0b548a5a4330b20fb69b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfraRedGameManager
-  scrolls:
-  - {fileID: 11400000, guid: 9972d5817aad66f4dba2c14a05f57166, type: 2}
-  scanInput: {fileID: 4650546793314344729}
-  scrollImage: {fileID: 6857682695012945101}
-  instructionText: {fileID: 5348134140409536217}
-  stageCheckmarks:
-  - {fileID: 5775620010092784858}
-  - {fileID: 1884568243393887639}
-  - {fileID: 3165857161344328628}
-  - {fileID: 6738098209000515132}
-  selectionPrompt: {fileID: 226496052635401655}
-  scanControls: {fileID: 2680786665845516849}
-  winPanel: {fileID: 4578138833369897065}
-  scrollSelectionButtons:
-  - {fileID: 934137377153643336}
-  confirmationDuration: 0.5
-  onScrollCompleted:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &3269331974144208309 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8795414313939666113, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
