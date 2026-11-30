@@ -10,6 +10,8 @@ public class Game1Manager : GameManagerBase
     [Header("Game 1 Variables")]
     [SerializeField] private LoadingWindow _loadingWindow;
     [SerializeField] private PopupWindow _popupWindow;
+    [Tooltip("The puzzle sets, in the same order as the side cards (card id = index).")]
+    [SerializeField] private PuzzleContentSO _content;
 
     private PuzzleBoard _puzzleBoard;
     private int _currentPuzzleIndex = 0;
@@ -30,6 +32,13 @@ public class Game1Manager : GameManagerBase
         base.OnDisable();
         _puzzleBoard.UnsubscribeFromAnyPiecePlaced(OnAnyPiecePlaced);
         _puzzleBoard.UnsubscribeFromAnyPuzzleCompleted(OnAnyPuzzleCompleted);
+    }
+
+    // id = index of the chosen set in _content.sets (same order as the side cards).
+    protected override void OnAnyLevelOptionSelected(int id)
+    {
+        base.OnAnyLevelOptionSelected(id);
+        if (_content != null && id >= 0 && id < _content.sets.Count) _puzzleBoard.LoadSet(_content.sets[id]);
     }
 
     private void OnAnyPuzzleCompleted(ScrollDataSO completedPuzzleSO)

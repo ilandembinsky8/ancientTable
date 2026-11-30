@@ -1230,6 +1230,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -3527485228897098109, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
+      propertyPath: _board
+      value: 
+      objectReference: {fileID: 3432208288858929535}
+    - target: {fileID: -3527485228897098109, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
+      propertyPath: _content
+      value: 
+      objectReference: {fileID: 11400000, guid: 3d3bb4c9bce2b1241a6b1c56adb5d12f, type: 2}
+    - target: {fileID: -3527485228897098109, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
       propertyPath: _popupWindow
       value: 
       objectReference: {fileID: 3821484647026451362}
@@ -1913,6 +1921,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5899003347651191010, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
+      propertyPath: _optionCount
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5899003347651191010, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
+      propertyPath: _optionPrefab
+      value: 
+      objectReference: {fileID: 2080064082342679592, guid: aec25e6d3a7a66b4cad06c4b41a790e1, type: 3}
     - target: {fileID: 5983470425648055638, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
