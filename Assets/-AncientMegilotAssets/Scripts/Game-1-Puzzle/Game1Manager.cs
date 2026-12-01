@@ -16,6 +16,8 @@ public class Game1Manager : GameManagerBase
     private PuzzleBoard _puzzleBoard;
     private int _currentPuzzleIndex = 0;
     bool _wasFirstPiecePlaced = false, _wasSecondPiecePlaced = false;
+    private bool _isGameStarted = false;
+    private int _selectedSetId = -1;
 
     private void Awake()
     {
@@ -34,11 +36,30 @@ public class Game1Manager : GameManagerBase
         _puzzleBoard.UnsubscribeFromAnyPuzzleCompleted(OnAnyPuzzleCompleted);
     }
 
+    protected override void TryStartGame()
+    {
+        if (_isGameStarted) { Debug.Log("Game is already started."); return; }
+
+        base.TryStartGame();
+        _isGameStarted = true;
+        _puzzleBoard.LoadSet(_content.sets[_selectedSetId]);
+    }
+    protected override void OnGameEnded()
+    {
+        _wasSecondPiecePlaced = false;
+        _wasFirstPiecePlaced = false;
+        _currentPuzzleIndex = 0;
+        _isGameStarted = false;
+        _selectedSetId = -1;
+        base.OnGameEnded();
+    }
     // id = index of the chosen set in _content.sets (same order as the side cards).
     protected override void OnAnyLevelOptionSelected(int id)
     {
         base.OnAnyLevelOptionSelected(id);
-        if (_content != null && id >= 0 && id < _content.sets.Count) _puzzleBoard.LoadSet(_content.sets[id]);
+        if (!_isGameStarted && _content != null)
+            if (id >= 0 && id < _content.sets.Count)
+                _selectedSetId = id;
     }
 
     private void OnAnyPuzzleCompleted(ScrollDataSO completedPuzzleSO)
