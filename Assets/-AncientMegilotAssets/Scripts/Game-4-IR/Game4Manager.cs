@@ -1,13 +1,18 @@
 using UnityEngine;
+using System;
+using System.Collections;
 
 public class Game4Manager : GameManagerBase
 {
     [Header("Scanning")]
     [SerializeField] private InfraRedGameManager scanner;
-    [SerializeField] private MultispectralScrollCard[] scrollCards;
+    [SerializeField] private MultispectralScrollCard[] scrollCards = new MultispectralScrollCard[0];
+
 
     //private variables
     private int selectedScrollIndex = -1;
+
+    private Coroutine bindCardsRoutine;
 
     protected override void Start()
     {
@@ -17,12 +22,19 @@ public class Game4Manager : GameManagerBase
 
     protected override void OnEnable()
     {
-        for (int i = 0; i < scrollCards.Length; i++)
-            scrollCards[i].Bind(scanner.GetScrollData(i));
+        _sideListContainer.OnAnySideOptionSelected += SelectScroll;
+        bindCardsRoutine = StartCoroutine(BindSidebarCards());
     }
 
     protected override void OnDisable()
     {
+        _sideListContainer.OnAnySideOptionSelected -= SelectScroll;
+
+        if (bindCardsRoutine != null)
+        {
+            StopCoroutine(bindCardsRoutine);
+            bindCardsRoutine = null;
+        }
     }
 
     public void SelectScroll(int index)
@@ -36,6 +48,12 @@ public class Game4Manager : GameManagerBase
         _defaultMainIntroductionContainer.OnOptionSelected();
     }
 
+    private void SetSidebarInteractable(bool interactable)
+    {
+        foreach (MultispectralScrollCard card in scrollCards)
+            card.SetInteractable(interactable);
+    }
+
     public void ActivateScan()
     {
         if (selectedScrollIndex < 0)
@@ -45,6 +63,9 @@ public class Game4Manager : GameManagerBase
         scanner.RestartGame();
         scanner.SelectScroll(selectedScrollIndex);
         _defaultMainIntroductionContainer.gameObject.SetActive(false);
+
+        _defaultMainIntroductionContainer.gameObject.SetActive(false);
+        SetSidebarInteractable(false);
     }
 
     public void ReturnToSelection()
@@ -57,11 +78,27 @@ public class Game4Manager : GameManagerBase
         selectedScrollIndex = -1;
         scanner.RestartGame();
         base.OnGameEnded();
+
+        RefreshCardSelection();
+        SetSidebarInteractable(true);
+    }
+
+    private IEnumerator BindSidebarCards()
+    {
+        yield return null;
+
+        scrollCards = _sideListContainer.GetComponentsInChildren<MultispectralScrollCard>(true);
+
+        foreach (MultispectralScrollCard card in scrollCards)
+            card.Bind(scanner.GetScrollData(card.Id));
+
+        RefreshCardSelection();
+        bindCardsRoutine = null;
     }
 
     private void RefreshCardSelection()
     {
-        for (int i = 0; i < scrollCards.Length; i++)
-            scrollCards[i].SetSelected(i == selectedScrollIndex);
+        foreach (MultispectralScrollCard card in scrollCards)
+            card.SetSelected(card.Id == selectedScrollIndex);
     }
 }

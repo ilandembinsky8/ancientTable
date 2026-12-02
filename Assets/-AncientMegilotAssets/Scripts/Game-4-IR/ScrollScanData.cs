@@ -20,4 +20,13 @@ public class ScrollScanData : ScriptableObject
     public string quoteTitle;
     [TextArea(3, 8)] public string quoteText;
     public Sprite blackAndWhiteImage;
+
+    [Header("Sidebar Details")]
+    public string site;
+    public string compositionType;
+    public string writtenLanguage;
+    public string period;
+    public string handwritingType;
+    public string script;
+    public string material;
 }
