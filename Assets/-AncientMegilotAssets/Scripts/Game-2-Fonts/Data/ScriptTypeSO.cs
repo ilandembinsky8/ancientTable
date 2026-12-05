@@ -14,6 +14,8 @@ public class ScriptTypeSO : ScriptableObject
     [Tooltip("Sample letters drawn with DisplayFont, e.g. \"ABCDE\".")]
     public string sampleText;
 
+    public Sprite sampleGlyph;
+
     [Tooltip("Font that draws the sample letters in this script.")]
     public TMP_FontAsset displayFont;
 

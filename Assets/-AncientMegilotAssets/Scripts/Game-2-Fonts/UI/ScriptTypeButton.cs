@@ -24,7 +24,7 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler
     [Header("Texts (optional)")]
     [SerializeField] TextMeshProUGUI _nameText;
     [Tooltip("Shows sampleText in the script type's displayFont.")]
-    [SerializeField] TextMeshProUGUI _sampleText;
+    [SerializeField] Image _glyph;
 
     public ScriptTypeSO ScriptType { get; private set; }
 
@@ -70,10 +70,9 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler
 
         if (_nameText != null) _nameText.text = ScriptType.displayName;
 
-        if (_sampleText != null)
+        if (_glyph != null)
         {
-            _sampleText.text = ScriptType.sampleText;
-            if (ScriptType.displayFont != null) _sampleText.font = ScriptType.displayFont;
+            _glyph.sprite = ScriptType.sampleGlyph;
         }
     }
 }

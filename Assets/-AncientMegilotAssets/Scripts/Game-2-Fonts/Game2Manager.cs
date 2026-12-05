@@ -9,12 +9,26 @@ public class Game2Manager : GameManagerBase
     [SerializeField] GameObject keyboardOverlay;
     [SerializeField] GameObject endScreenPopup;
 
+    [SerializeField] WordingManager wordingManager;
 
     Game2Identify game2Identify;
     bool identifying;
 
-    private void Start()
+    protected override void OnEnable()
     {
+        base.OnEnable();
+        wordingManager.OnAllSentencesCompleted += EndScreen;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        wordingManager.OnAllSentencesCompleted -= EndScreen;
+    }
+
+    protected override void Start()
+    {
+        base.Start();
         GameStart();
         game2Identify = _gameMainPrefab.GetComponent<Game2Identify>();
         game2Identify.GetHighlightsButton().onClick.AddListener(StartTranslateSegment);
@@ -55,6 +69,11 @@ public class Game2Manager : GameManagerBase
     {
         keyboardOverlay.SetActive(false);
         endScreenPopup.SetActive(true);
+    }
+
+    public void RestartGame()
+    {
+        Start();
     }
 
     void ShowLegend()

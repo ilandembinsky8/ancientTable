@@ -91,8 +91,8 @@ public class WordingManager : MonoBehaviour
 
         if (IsLastSentence())
             OnAllSentencesCompleted?.Invoke();
-
-        StartCoroutine(AdvanceAfterDelay());
+        else
+            StartCoroutine(AdvanceAfterDelay());
     }
 
     private IEnumerator AdvanceAfterDelay()

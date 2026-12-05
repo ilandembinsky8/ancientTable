@@ -15,4 +15,5 @@ MonoBehaviour:
   id: 13
   displayName: "\u05DB\u05EA\u05D1 \u05E7\u05E8\u05D9\u05E4\u05D8\u05D9 (\u05E1\u05EA\u05E8\u05D9\u05DD)"
   sampleText: 13
+  sampleGlyph: {fileID: 21300000, guid: 30834fe85c63cf243b61b210b63cd8b2, type: 3}
   displayFont: {fileID: 0}
