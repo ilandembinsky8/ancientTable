@@ -2,34 +2,47 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
+// Spawns the side-list options from a prefab and reports which one was selected, by id (its index).
 public class SideScrollHandler : MonoBehaviour
 {
-    public Action OnAnySideOptionSelected;// add ID for the option select card
-    private List<OptionSelectBase> _optionButtons = new List<OptionSelectBase>();
+    [Tooltip("The game's option card prefab (an OptionSelectBase or a subclass).")]
+    [SerializeField] private OptionSelectBase _optionPrefab;
+    [Tooltip("How many options to spawn. Ids are 0 .. count-1.")]
+    [SerializeField] private int _optionCount;
 
-    private void Start()// remove adding buttons from here to when the buttons actually spawn.
+    public Action<int> OnAnySideOptionSelected;
+    private readonly List<OptionSelectBase> _optionButtons = new List<OptionSelectBase>();
+
+    private void Start()
     {
-        foreach (OptionSelectBase optionButton in gameObject.GetComponentsInChildren<OptionSelectBase>())
-        {
-            AddOptionButton(optionButton);
-            optionButton.SubscribeToActiveOptionButton(OnAnyOptionButtonPressed);
-        }
-        Debug.Log($"<color=yellow>SideScrollHandler: Initialized with {_optionButtons.Count} option buttons</color>");
+        SpawnOptions();
     }
-    private void OnDisable()
+
+    private void OnDestroy()
     {
         foreach (OptionSelectBase optionButton in _optionButtons)
-        {
-            optionButton.UnSubscribeFromActiveOptionButton(OnAnyOptionButtonPressed);
-        }
+            if (optionButton != null) optionButton.OnSelected -= OnAnyOptionButtonPressed;
         _optionButtons.Clear();
     }
 
-    public void AddOptionButton(OptionSelectBase optionButton)
+    public void SpawnOptions()
     {
-        _optionButtons.Add(optionButton);
+        if (_optionPrefab == null) { Debug.LogWarning("SideScrollHandler: no option prefab assigned.", this); return; }
+
+        // Remove the design-time placeholder cards.
+        for (int i = transform.childCount - 1; i >= 0; i--)
+            Destroy(transform.GetChild(i).gameObject);
+
+        for (int id = 0; id < _optionCount; id++)
+        {
+            OptionSelectBase option = Instantiate(_optionPrefab, transform);
+            option.Setup(id);
+            option.OnSelected += OnAnyOptionButtonPressed;
+            _optionButtons.Add(option);
+        }
+        Debug.Log($"<color=yellow>SideScrollHandler: Spawned {_optionButtons.Count} options</color>");
     }
 
-    private void OnAnyOptionButtonPressed() { OnAnySideOptionSelected?.Invoke(); }
+    private void OnAnyOptionButtonPressed(int id) { OnAnySideOptionSelected?.Invoke(id); }
 
 }

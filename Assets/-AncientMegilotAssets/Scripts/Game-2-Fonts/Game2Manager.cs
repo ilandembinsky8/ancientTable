@@ -8,27 +8,21 @@ public class Game2Manager : GameManagerBase
     [SerializeField] GameObject leftKeyboard;
     [SerializeField] GameObject keyboardOverlay;
     [SerializeField] GameObject endScreenPopup;
+    [SerializeField] Game2ContentSO content;
+    [SerializeField] FontScrollHandler fontScrollHandler;
 
-    [SerializeField] WordingManager wordingManager;
+    // id = index of the chosen scroll in content.scrolls (same order as the side cards).
+    protected override void OnAnyLevelOptionSelected(int id)
+    {
+        base.OnAnyLevelOptionSelected(id);
+        if (content != null && id >= 0 && id < content.scrolls.Count) fontScrollHandler.ShowScroll(content.scrolls[id]);
+    }
 
     Game2Identify game2Identify;
     bool identifying;
 
-    protected override void OnEnable()
+    private void Start()
     {
-        base.OnEnable();
-        wordingManager.OnAllSentencesCompleted += EndScreen;
-    }
-
-    protected override void OnDisable()
-    {
-        base.OnDisable();
-        wordingManager.OnAllSentencesCompleted -= EndScreen;
-    }
-
-    protected override void Start()
-    {
-        base.Start();
         GameStart();
         game2Identify = _gameMainPrefab.GetComponent<Game2Identify>();
         game2Identify.GetHighlightsButton().onClick.AddListener(StartTranslateSegment);
@@ -69,11 +63,6 @@ public class Game2Manager : GameManagerBase
     {
         keyboardOverlay.SetActive(false);
         endScreenPopup.SetActive(true);
-    }
-
-    public void RestartGame()
-    {
-        Start();
     }
 
     void ShowLegend()

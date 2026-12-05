@@ -10,10 +10,14 @@ public class Game1Manager : GameManagerBase
     [Header("Game 1 Variables")]
     [SerializeField] private LoadingWindow _loadingWindow;
     [SerializeField] private PopupWindow _popupWindow;
+    [Tooltip("The puzzle sets, in the same order as the side cards (card id = index).")]
+    [SerializeField] private PuzzleContentSO _content;
 
     private PuzzleBoard _puzzleBoard;
     private int _currentPuzzleIndex = 0;
     bool _wasFirstPiecePlaced = false, _wasSecondPiecePlaced = false;
+    private bool _isGameStarted = false;
+    private int _selectedSetId = -1;
 
     private void Awake()
     {
@@ -30,6 +34,32 @@ public class Game1Manager : GameManagerBase
         base.OnDisable();
         _puzzleBoard.UnsubscribeFromAnyPiecePlaced(OnAnyPiecePlaced);
         _puzzleBoard.UnsubscribeFromAnyPuzzleCompleted(OnAnyPuzzleCompleted);
+    }
+
+    protected override void TryStartGame()
+    {
+        if (_isGameStarted) { Debug.Log("Game is already started."); return; }
+
+        base.TryStartGame();
+        _isGameStarted = true;
+        _puzzleBoard.LoadSet(_content.sets[_selectedSetId]);
+    }
+    protected override void OnGameEnded()
+    {
+        _wasSecondPiecePlaced = false;
+        _wasFirstPiecePlaced = false;
+        _currentPuzzleIndex = 0;
+        _isGameStarted = false;
+        _selectedSetId = -1;
+        base.OnGameEnded();
+    }
+    // id = index of the chosen set in _content.sets (same order as the side cards).
+    protected override void OnAnyLevelOptionSelected(int id)
+    {
+        base.OnAnyLevelOptionSelected(id);
+        if (!_isGameStarted && _content != null)
+            if (id >= 0 && id < _content.sets.Count)
+                _selectedSetId = id;
     }
 
     private void OnAnyPuzzleCompleted(ScrollDataSO completedPuzzleSO)

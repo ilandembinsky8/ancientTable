@@ -15,7 +15,7 @@ public class LoadingWindow : MonoBehaviour
     }
     private void OnEnable()
     {
-        _closeButton.onClick.AddListener(() => _visualParentObject.SetActive(false));
+        _closeButton.onClick.AddListener(() => OnCloseButtonClicked());
     }
     private void OnDisable()
     {
@@ -44,6 +44,12 @@ public class LoadingWindow : MonoBehaviour
         _loadingText.text = loadingText;
         _visualParentObject.SetActive(true);
         _loadingBar.StartBarLoading(loadingTime);
+    }
+
+    private void OnCloseButtonClicked()
+    {
+        _closeButton.gameObject.SetActive(false);
+        _visualParentObject.SetActive(false);
     }
 
 }

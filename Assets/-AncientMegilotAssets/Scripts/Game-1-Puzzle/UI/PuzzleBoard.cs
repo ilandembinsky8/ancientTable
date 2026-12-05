@@ -63,13 +63,14 @@ public class PuzzleBoard : MonoBehaviour
         if (_pending == null) return;
         PuzzleSetSO set = _pending;
         _pending = null;
-        Canvas.ForceUpdateCanvases();
         Build(set);
+        Canvas.ForceUpdateCanvases();
     }
 
     public void LoadSet(PuzzleSetSO set)
     {
         if (!isActiveAndEnabled) { _pending = set; return; }
+        Canvas.ForceUpdateCanvases();
         Build(set);
     }
 

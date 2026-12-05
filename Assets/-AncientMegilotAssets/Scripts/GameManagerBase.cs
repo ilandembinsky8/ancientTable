@@ -48,7 +48,8 @@ public abstract class GameManagerBase : MonoBehaviour
     {
         InitilizeGame();
     }
-    protected virtual void OnAnyLevelOptionSelected()
+    // id = index of the selected side option. Override to load that level's data.
+    protected virtual void OnAnyLevelOptionSelected(int id)
     {
         _isGameVariationSelected = true;
         _defaultMainIntroductionContainer.OnOptionSelected();

@@ -7,22 +7,32 @@ using UnityEngine.UI;
 public class CTGameController : MonoBehaviour
 {
     [Header("Specimen selection")]
-    [SerializeField] private CTSpecimen[] specimens;
-    [SerializeField] private Button[] specimenButtons;
+    [SerializeField] private CTOptionSelect[] specimenCards;
     [SerializeField] private Button activateButton;
     [SerializeField] private Image specimenImage;
 
     [Header("Scanner")]
     [SerializeField] private CTScanner scanner;
-    [SerializeField] private Collider2D[] regionColliders;
-    [Min(0.01f)]
-    [SerializeField] private float scanSeconds = 2f;
-    [Min(0.01f)]
-    [SerializeField] private float decaySeconds = 2f;
-    [SerializeField] private GameObject scanningPanel;
+    [SerializeField] private RectTransform scanTrack;
+    [SerializeField] private RectTransform scanStrip;
+    [SerializeField] private RectTransform[] regionRects;
+    [SerializeField][Min(0.01f)] private float scanSeconds = 2f;
+    [SerializeField][Min(0.01f)] private float decaySeconds = 2f;
     [SerializeField] private Image scanPreview;
     [SerializeField] private Slider progressSlider;
     [SerializeField] private TMP_Text progressLabel;
+
+    [Header("UI Panels")]
+    [SerializeField] private GameObject smallPanel;
+    [SerializeField] private GameObject sequencelPanel;
+    [SerializeField] private GameObject scanControlsPanel;
+    [SerializeField] private GameObject startContainerPanel;
+
+    [Header("Instructions")]
+    [SerializeField] private Image detailPreview;
+    [SerializeField] private TMP_Text explanationText;
+    [SerializeField] private TextMeshProUGUI instructionsText;
+    [SerializeField, TextArea] private string selectionInstructions;
 
     [Header("Results")]
     [SerializeField] private GameObject resultPanel;
@@ -33,23 +43,66 @@ public class CTGameController : MonoBehaviour
     [SerializeField] private string coalTitle = "Coal";
 
     private CTScanRegion[] _regions;
+    private readonly Vector3[] _corners = new Vector3[4];
     private int _selectedIndex = -1;
     private bool _scanning;
 
+    //instructions text size
+    private const float RESET_TEXT_WIDTH = 276f;
+    private const float SCAN_TEXT_WIDTH = 220F;
+
     private void Awake()
     {
-        _regions = new CTScanRegion[regionColliders.Length];
+        _regions = new CTScanRegion[regionRects.Length];
         for (int i = 0; i < _regions.Length; i++)
             _regions[i] = new CTScanRegion();
 
-        for (int i = 0; i < specimenButtons.Length; i++)
+        for (int i = 0; i < specimenCards.Length; i++)
         {
             int index = i;
-            specimenButtons[i].onClick.AddListener(() => SelectSpecimen(index));
+            specimenCards[i].RefreshCard();
+            specimenCards[i].SubscribeToActiveOptionButton(() => SelectSpecimen(index));
         }
+
         activateButton.onClick.AddListener(StartScan);
-        scanner.RegionContactChanged += OnRegionContactChanged;
         ResetToSelection();
+    }
+
+    private void LateUpdate()
+    {
+        if (!_scanning)
+            return;
+
+        Rect stripBounds = GetTrackBounds(scanStrip);
+
+        for (int i = 0; i < regionRects.Length; i++)
+        {
+            CTScanRegion region = _regions[i];
+            bool touching = stripBounds.Overlaps(GetTrackBounds(regionRects[i]));
+
+            if (touching == region.IsOverlapping)
+                continue;
+
+            region.IsOverlapping = touching;
+            OnRegionContactChanged(region, touching);
+        }
+    }
+
+    private Rect GetTrackBounds(RectTransform target)
+    {
+        target.GetWorldCorners(_corners);
+
+        Vector2 min = scanTrack.InverseTransformPoint(_corners[0]);
+        Vector2 max = min;
+
+        for (int i = 1; i < _corners.Length; i++)
+        {
+            Vector2 point = scanTrack.InverseTransformPoint(_corners[i]);
+            min = Vector2.Min(min, point);
+            max = Vector2.Max(max, point);
+        }
+
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
     }
 
     public void ResetToSelection()
@@ -60,7 +113,7 @@ public class CTGameController : MonoBehaviour
 
     public void SelectSpecimen(int index)
     {
-        if (index < 0 || index >= specimens.Length)
+        if (index < 0 || index >= specimenCards.Length)
             return;
 
         _selectedIndex = index;
@@ -73,10 +126,19 @@ public class CTGameController : MonoBehaviour
             return;
 
         ResetScan();
-        CTSpecimen specimen = specimens[_selectedIndex];
+        CTSpecimen specimen = specimenCards[_selectedIndex].Specimen;
         SetImage(specimenImage, specimen.specimenImage);
         SetImage(scanPreview, specimen.scanPreview);
-        scanningPanel.SetActive(true);
+
+        SetImage(detailPreview, specimen.detailPreview);
+        explanationText.text = specimen.scanInstructions;
+
+        instructionsText.text = "הזיזו את הסורק לאורך הממצא";
+        instructionsText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, SCAN_TEXT_WIDTH);
+        scanControlsPanel.SetActive(true);
+        startContainerPanel.SetActive(true);
+        smallPanel.SetActive(true);
+        sequencelPanel.SetActive(true);
         activateButton.interactable = false;
         _scanning = true;
         scanner.SetScanning(true);
@@ -91,26 +153,30 @@ public class CTGameController : MonoBehaviour
         foreach (CTScanRegion region in _regions)
         {
             region.Progress = 0f;
+            region.IsOverlapping = false;
             region.Routine = null;
         }
 
         SetImage(specimenImage, null);
-        scanningPanel.SetActive(false);
+        SetImage(scanPreview, null);
+        SetImage(detailPreview, null);
+        startContainerPanel.SetActive(true);
+        scanControlsPanel.SetActive(true);
+
+        instructionsText.text = "הניחו בעדינות את הממצא בסורק ה-CT";
+        instructionsText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, RESET_TEXT_WIDTH);
+        explanationText.text = selectionInstructions;
+        RefreshSelectionMarks();
+
+        smallPanel.SetActive(false);
+        sequencelPanel.SetActive(false);
         resultPanel.SetActive(false);
         activateButton.interactable = _selectedIndex >= 0;
         UpdateProgress();
     }
 
-    private void OnRegionContactChanged(Collider2D collider, bool touching)
+    private void OnRegionContactChanged(CTScanRegion region, bool touching)
     {
-        if (!_scanning)
-            return;
-
-        int index = Array.IndexOf(regionColliders, collider);
-        if (index < 0)
-            return;
-
-        CTScanRegion region = _regions[index];
         if (region.Progress >= 1f)
             return;
 
@@ -166,8 +232,11 @@ public class CTGameController : MonoBehaviour
     {
         _scanning = false;
         scanner.SetScanning(false);
-        scanningPanel.SetActive(false);
-        CTSpecimen specimen = specimens[_selectedIndex];
+        smallPanel.SetActive(false);
+        sequencelPanel.SetActive(false);
+        scanControlsPanel.SetActive(false);
+        startContainerPanel.SetActive(false);
+        CTSpecimen specimen = specimenCards[_selectedIndex].Specimen;
         SetImage(resultImage, specimen.resultImage);
         resultTitle.text = specimen.isScroll ? scrollTitle : coalTitle;
         resultText.text = specimen.resultText;
@@ -179,5 +248,11 @@ public class CTGameController : MonoBehaviour
     {
         image.sprite = sprite;
         image.enabled = sprite != null;
+    }
+
+    private void RefreshSelectionMarks()
+    {
+        for (int i = 0; i < specimenCards.Length; i++)
+            specimenCards[i].SetSelected(i == _selectedIndex);
     }
 }

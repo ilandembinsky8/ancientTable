@@ -268,7 +268,8 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3635286027992644752, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -382,19 +383,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3914185557559950048}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2080064082342679592}
-        m_TargetAssemblyTypeName: PuzzleSetCard, Assembly-CSharp
-        m_MethodName: Select
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &2080064082342679592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -407,18 +396,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63b44f838365c7b47b6e5b4267d2f610, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleSetCard
-  _onSelected:
-    m_PersistentCalls:
-      m_Calls: []
+  _optionHeaderText: {fileID: 4187251829957234080}
+  _selectButton: {fileID: 5678183849844008863}
+  _buttonText: {fileID: 8746867196655373659}
   _content: {fileID: 11400000, guid: 3d3bb4c9bce2b1241a6b1c56adb5d12f, type: 2}
-  _setId: 
-  _titleText: {fileID: 4187251829957234080}
   _lines:
   - id: {fileID: 7872833748772334393}
     description: {fileID: 2426673609365841557}
   - id: {fileID: 5854489667810549084}
     description: {fileID: 2149335272495649008}
-  _piecesText: {fileID: 8746867196655373659}
   _piecesFormat: "{0} \u05D7\u05DC\u05E7\u05D9\u05DD"
 --- !u!114 &7872833748772334393 stripped
 MonoBehaviour:

@@ -23,10 +23,12 @@ public class IntroductionHandler : MonoBehaviour
     public void OnOptionSelected()
     {
         _buttonText.text = SELECTED_INTRODUCTION_HEB_BUTTON_TEXT;
+        _introductionButton.interactable = true;
     }
     public void ResetInstructions()
     {
         _buttonText.text = introduction_heb_button_text;
+        _introductionButton.interactable = false;
     }
 
     public void SubscribeToIntroductionButtonPressed(UnityAction action)

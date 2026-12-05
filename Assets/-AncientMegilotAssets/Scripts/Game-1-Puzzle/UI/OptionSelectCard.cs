@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 
-// Fills a set card on Start from the PuzzleSetSO whose id matches _setId.
-// Hook a Button's onClick to Select(); wire On Selected to e.g. PuzzleBoard.LoadSet.
-public class PuzzleSetCard : MonoBehaviour
+// Game 1 side-list card. SideScrollHandler spawns it and calls Setup(id); id = index in PuzzleContentSO.sets.
+// Base fields: Option Header Text = set title, Select Button = the card's button, Button Text = "N חלקים" badge.
+public class OptionSelectCard : OptionSelectBase
 {
     [Serializable]
     public class ScrollLine
@@ -17,46 +16,29 @@ public class PuzzleSetCard : MonoBehaviour
         public TextMeshProUGUI description;
     }
 
-    [SerializeField] UnityEvent<PuzzleSetSO> _onSelected;
-
-    [Header("Data")]
+    [Header("Option Select Card")]
     [SerializeField] PuzzleContentSO _content;
-    [Tooltip("PuzzleSetSO.id, e.g. \"Murabbaat\".")]
-    [SerializeField] string _setId;
 
     [Header("Texts (optional)")]
-    [SerializeField] TextMeshProUGUI _titleText;
     [Tooltip("One line per scroll in the set, top to bottom.")]
     [SerializeField] List<ScrollLine> _lines = new List<ScrollLine>();
-    [SerializeField] TextMeshProUGUI _piecesText;
-    [Tooltip("{0} is replaced with the piece count.")]
+    [Tooltip("Text for Button Text. {0} is replaced with the piece count.")]
     [SerializeField] string _piecesFormat = "{0} חלקים";
 
     public PuzzleSetSO Set { get; private set; }
 
-    void Start()
+    public override void Setup(int id)
     {
-        Load(_setId);
-    }
-
-    public void Select()
-    {
-        if (Set != null) _onSelected.Invoke(Set);
-    }
-
-    // Can also be called right after Instantiate to give a spawned card its id.
-    public void Load(string setId)
-    {
-        _setId = setId;
-        Set = _content != null ? _content.GetSet(setId) : null;
+        base.Setup(id);
+        Set = _content != null && id >= 0 && id < _content.sets.Count ? _content.sets[id] : null;
 
         if (Set == null)
         {
-            Debug.LogWarning($"[{nameof(PuzzleSetCard)}] No puzzle set with id '{setId}' on '{name}'.", this);
+            Debug.LogWarning($"[{nameof(OptionSelectCard)}] No puzzle set at id {id} on '{name}'.", this);
             return;
         }
 
-        if (_titleText != null) _titleText.text = Set.title;
+        if (_optionHeaderText != null) _optionHeaderText.text = Set.title;
 
         for (int i = 0; i < _lines.Count; i++)
         {
@@ -66,12 +48,12 @@ public class PuzzleSetCard : MonoBehaviour
             if (line.description != null) line.description.text = data != null ? " - " + data.nameHebrew : "";
         }
 
-        if (_piecesText != null)
+        if (_buttonText != null)
         {
             string count = Set.PieceCount.ToString();
             // TMP's right-to-left mode reverses digits, so feed them reversed to show them correctly.
-            if (_piecesText.isRightToLeftText) count = Reverse(count);
-            _piecesText.text = string.Format(_piecesFormat, count);
+            if (_buttonText.isRightToLeftText) count = Reverse(count);
+            _buttonText.text = string.Format(_piecesFormat, count);
         }
     }
 
