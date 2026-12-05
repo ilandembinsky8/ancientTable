@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class CTGameController : MonoBehaviour
 {
     [Header("Specimen selection")]
-    [SerializeField] private CTOptionSelect[] specimenCards;
+    [SerializeField] private CTSpecimen[] specimens;
     [SerializeField] private Button activateButton;
     [SerializeField] private Image specimenImage;
 
@@ -42,6 +42,8 @@ public class CTGameController : MonoBehaviour
     [SerializeField] private string scrollTitle = "Scroll";
     [SerializeField] private string coalTitle = "Coal";
 
+
+    private CTOptionSelect[] _spawnedCards = new CTOptionSelect[0];
     private CTScanRegion[] _regions;
     private readonly Vector3[] _corners = new Vector3[4];
     private int _selectedIndex = -1;
@@ -56,13 +58,6 @@ public class CTGameController : MonoBehaviour
         _regions = new CTScanRegion[regionRects.Length];
         for (int i = 0; i < _regions.Length; i++)
             _regions[i] = new CTScanRegion();
-
-        for (int i = 0; i < specimenCards.Length; i++)
-        {
-            int index = i;
-            specimenCards[i].RefreshCard();
-            specimenCards[i].SubscribeToActiveOptionButton(() => SelectSpecimen(index));
-        }
 
         activateButton.onClick.AddListener(StartScan);
         ResetToSelection();
@@ -113,7 +108,7 @@ public class CTGameController : MonoBehaviour
 
     public void SelectSpecimen(int index)
     {
-        if (index < 0 || index >= specimenCards.Length)
+        if (index < 0 || index >= specimens.Length || specimens[index] == null)
             return;
 
         _selectedIndex = index;
@@ -125,8 +120,8 @@ public class CTGameController : MonoBehaviour
         if (_selectedIndex < 0 || _scanning || _regions.Length == 0)
             return;
 
-        ResetScan();
-        CTSpecimen specimen = specimenCards[_selectedIndex].Specimen;
+        ResetScan(); 
+        CTSpecimen specimen = specimens[_selectedIndex];
         SetImage(specimenImage, specimen.specimenImage);
         SetImage(scanPreview, specimen.scanPreview);
 
@@ -190,6 +185,19 @@ public class CTGameController : MonoBehaviour
             region.Routine = StartCoroutine(ChangeRegionProgress(region, touching));
     }
 
+    public void BindSidebarCards(CTOptionSelect[] cards)
+    {
+        _spawnedCards = cards;
+
+        foreach (CTOptionSelect card in _spawnedCards)
+        {
+            if (card.Id < specimens.Length && specimens[card.Id] != null)
+                card.Bind(specimens[card.Id]);
+        }
+
+        RefreshSelectionMarks();
+    }
+
     private IEnumerator ChangeRegionProgress(CTScanRegion region, bool touching)
     {
         float target = touching ? 1f : 0f;
@@ -236,7 +244,7 @@ public class CTGameController : MonoBehaviour
         sequencelPanel.SetActive(false);
         scanControlsPanel.SetActive(false);
         startContainerPanel.SetActive(false);
-        CTSpecimen specimen = specimenCards[_selectedIndex].Specimen;
+        CTSpecimen specimen = specimens[_selectedIndex];
         SetImage(resultImage, specimen.resultImage);
         resultTitle.text = specimen.isScroll ? scrollTitle : coalTitle;
         resultText.text = specimen.resultText;
@@ -252,7 +260,9 @@ public class CTGameController : MonoBehaviour
 
     private void RefreshSelectionMarks()
     {
-        for (int i = 0; i < specimenCards.Length; i++)
-            specimenCards[i].SetSelected(i == _selectedIndex);
+        foreach (CTOptionSelect card in _spawnedCards)
+        {
+
+        }
     }
 }

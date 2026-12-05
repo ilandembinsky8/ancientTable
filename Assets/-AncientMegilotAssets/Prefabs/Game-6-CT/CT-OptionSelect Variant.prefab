@@ -565,7 +565,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CTOptionSelect
   _optionHeaderText: {fileID: 6337415268026339785}
   _selectButton: {fileID: 3385351638669611575}
-  _buttonText: {fileID: 0}
+  _buttonText: {fileID: 6337415268026339785}
+  specimen: {fileID: 11400000, guid: a0e6e9292d5008340998e30ebe858d0b, type: 2}
+  thumbnail: {fileID: 4011446433602195548}
+  selectionMark: {fileID: 0}
 --- !u!114 &1352332089534911620
 MonoBehaviour:
   m_ObjectHideFlags: 0
