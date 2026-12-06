@@ -10,32 +10,46 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0b6ce42aa7cce842a4768fd6a89b02c, type: 3}
-  m_Name: 2. Scroll Scan Data
+  m_Name: 3. Scroll Scan Data
   m_EditorClassIdentifier: Assembly-CSharp::ScrollScanData
-  scrollTitle: Second Scroll
-  thumbnail: {fileID: 21300000, guid: cea2ab28e7bb4994bb869344a8edd9a3, type: 3}
-  initialImage: {fileID: 21300000, guid: cea2ab28e7bb4994bb869344a8edd9a3, type: 3}
-  readableImage: {fileID: 21300000, guid: cea2ab28e7bb4994bb869344a8edd9a3, type: 3}
+  scrollTitle: "\u05DE\u05D2\u05D9\u05DC\u05EA \u05D3\u05D1\u05E8\u05D9 \u05D3\u05E0\u05D9\u05D0\u05DC 642Q4"
+  initialImage: {fileID: 2466884622755449163, guid: 7abb70892333b434796d33037b6d7410, type: 3}
+  stageImages:
+  - {fileID: 2466884622755449163, guid: 7abb70892333b434796d33037b6d7410, type: 3}
+  - {fileID: -5726199289967472754, guid: 382772e45c7d33644bdbc9347a4e9e86, type: 3}
+  - {fileID: 6910456476605720641, guid: 700e6bbf5936b0c4a90622f9c811b51e, type: 3}
+  - {fileID: -990259600329093173, guid: fd25f3bb3f239b54b9e0f2f187bf6381, type: 3}
+  readableImage: {fileID: -8861747144060923110, guid: 22ef815b396f8504ea781dbc11f97af4, type: 3}
   stages:
   - stageName: Red
     indicatorColor: {r: 1, g: 0, b: 0, a: 1}
+    requiredExposure: 2
     wavelengthMin: 0.75
     wavelengthMax: 0.95
   - stageName: Yellow
     indicatorColor: {r: 1, g: 0.98708653, b: 0.103773475, a: 1}
+    requiredExposure: 0
     wavelengthMin: 0.48
     wavelengthMax: 0.6
   - stageName: Green
     indicatorColor: {r: 0.13396227, g: 1, b: 0.16610298, a: 1}
+    requiredExposure: 2
     wavelengthMin: 0.3
     wavelengthMax: 0.45
   - stageName: Purple
     indicatorColor: {r: 0.5626332, g: 0.035848916, b: 1, a: 1}
+    requiredExposure: 0
     wavelengthMin: 0
     wavelengthMax: 0.12
-  exposureMin: 0.4
-  exposureMax: 0.6
   resultsText: "\u05D6\u05D4\u05D5 \u05D8\u05E7\u05E1\u05D8 \u05DE\u05EA\u05D5\u05DA \u05DE\u05D2\u05D9\u05DC\u05EA \u05D3\u05D1\u05E8\u05D9 \u05D3\u05E0\u05D9\u05D0\u05DC\n\u05D4\u05D8\u05E7\u05E1\u05D8 \u05E9\u05D4\u05EA\u05D2\u05DC\u05D4 \u05D1\u05E7\u05D5\u05DE\u05E8\u05D0\u05DF \u05DE\u05E2\u05E8\u05D4 4 \u05D4\u05D9\u05E0\u05D5 \u05D1\u05D4\u05E9\u05E8\u05D0\u05EA \u05D4\u05DE\u05E7\u05E8\u05D0 \u05E9\u05E0\u05DB\u05EA\u05D1 \u05D1\u05D9\u05DE\u05D9 \u05D4\u05D1\u05D9\u05EA \u05D4\u05E9\u05E0\u05D9 \u05D5\u05E0\u05D7\u05E9\u05E3 \u05D4\u05D5\u05D3\u05D5\u05EA \u05DC\u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05D4 \u05E9\u05E4\u05D5\u05EA\u05D7\u05D4 \u05D1\u05DE\u05E2\u05D1\u05D3\u05D5\u05EA \u05E0\u05D0\u05E1\"\u05D0, \u05E9\u05DE\u05D2\u05DC\u05D4 \u05D1\u05E4\u05D9\u05E1\u05D5\u05EA \u05E2\u05D5\u05E8 \u05E9\u05D7\u05D5\u05E8\u05D5\u05EA \u05D5\u05D1\u05DC\u05EA\u05D9 \u05E7\u05E8\u05D9\u05D0\u05D5\u05EA \u05D0\u05EA \u05D4\u05D8\u05E7\u05E1\u05D8 \u05E9\u05DE\u05E1\u05EA\u05EA\u05E8 \u05D1\u05D4\u05DF"
   quoteTitle: "\"\u05D0\u05E9\u05D9\u05E8\u05D4 \u05DC\u05D4' \u05D1\u05D7\u05D9\u05D9 \u05D0\u05D6\u05DE\u05E8\u05D4 \u05D4' \u05D1\u05E2\u05D5\u05D3\u05D9\""
   quoteText: "\u05E4\u05E1\u05D5\u05E7 \u05D6\u05D4 \u05DE\u05E1\u05E4\u05E8 \u05EA\u05D4\u05D9\u05DC\u05D9\u05DD \u05E0\u05D7\u05E9\u05E3 \u05D4\u05D5\u05D3\u05D5\u05EA \u05DC\u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05D4 \u05E9\u05E4\u05D5\u05EA\u05D7\u05D4 \u05D1\u05DE\u05E2\u05D1\u05D3\u05D5\u05EA \u05E0\u05D0\u05E1\"\u05D0, \u05E9\u05DE\u05D2\u05DC\u05D4 \u05D1\u05E4\u05D9\u05E1\u05D5\u05EA \u05E2\u05D5\u05E8 \u05E9\u05D7\u05D5\u05E8\u05D5\u05EA \u05D5\u05D1\u05DC\u05EA\u05D9 \u05E7\u05E8\u05D9\u05D0\u05D5\u05EA \u05D0\u05EA \u05D4\u05D8\u05E7\u05E1\u05D8 \u05E9\u05DE\u05E1\u05EA\u05EA\u05E8 \u05D1\u05D4\u05DF"
-  blackAndWhiteImage: {fileID: 3070133950491857025, guid: bea8349ce72d44046b543b680eef344a, type: 3}
+  blackAndWhiteImage: {fileID: -5726199289967472754, guid: 382772e45c7d33644bdbc9347a4e9e86, type: 3}
+  cardDetails: 
+  site: "\u05E7\u05D5\u05DE\u05E8\u05D0\u05DF, \u05DE\u05E2\u05E8\u05D4 4"
+  compositionType: "\u05DE\u05E7\u05E8\u05D0"
+  writtenLanguage: "\u05E2\u05D1\u05E8\u05D9\u05EA"
+  period: "\u05D4\u05E8\u05D3\u05D5\u05D0\u05E0\u05D9\u05EA"
+  handwritingType: "\u05D7\u05D9\u05D1\u05D5\u05E8\u05D9\u05DD \u05DE\u05E7\u05E8\u05D0\u05D9\u05D9\u05DD"
+  script: "\u05DE\u05E8\u05D5\u05D1\u05E2"
+  material: "\u05E7\u05DC\u05E3"

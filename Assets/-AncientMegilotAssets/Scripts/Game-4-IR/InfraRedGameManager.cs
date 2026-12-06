@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -10,7 +11,8 @@ public class InfraRedGameManager : MonoBehaviour
         Selecting,
         Wavelength,
         Exposure,
-        Won
+        Won,
+        FinalReveal
     }
 
     [Header("Scroll Data")]
@@ -21,11 +23,18 @@ public class InfraRedGameManager : MonoBehaviour
     [SerializeField] private Image scrollImage;
     [SerializeField] private TMP_Text instructionText;
     [SerializeField] private GameObject[] stageCheckmarks;
+    [SerializeField] private Image stageOverlay;
+    [SerializeField] private GameObject exposurePopup;
 
     [Header("Screen State")]
     [SerializeField] private GameObject selectionPrompt;
     [SerializeField] private GameObject scanControls;
     [SerializeField] private GameObject winPanel;
+    [SerializeField] private GameObject scanCheckmarksRow;
+    [SerializeField] private GameObject exposureInstruction;
+    [SerializeField] private GameObject scanActionLabel;
+    [SerializeField] private GameObject scanActionButton;
+    [SerializeField] private GameObject resultQuotePanel;
     [SerializeField] private Button[] scrollSelectionButtons;
 
     [Header("Scan and Results Content")]
@@ -45,6 +54,7 @@ public class InfraRedGameManager : MonoBehaviour
     private float _timeInsideTarget;
     private ScanState _state = ScanState.Selecting;
     private bool _exposureReady;
+    private float _exposureStart;
 
     private void Update()
     {
@@ -82,6 +92,10 @@ public class InfraRedGameManager : MonoBehaviour
         selectionPrompt.SetActive(true);
         scanControls.SetActive(false);
         winPanel.SetActive(false);
+        SetResultContentVisible(false);
+        exposurePopup.SetActive(false);
+        stageOverlay.enabled = false;
+        SetOverlayAlpha(0f);
 
         SetScrollSelectionEnabled(true);
         instructionText.text = "בחרו מגילה לסריקה";
@@ -130,9 +144,6 @@ public class InfraRedGameManager : MonoBehaviour
             blackAndWhitePreview.preserveAspect = true;
         }
 
-        if (resultsBody != null)
-            resultsBody.text = data != null ? data.resultsText : "";
-
         if (quoteHeading != null)
             quoteHeading.text = data != null ? data.quoteTitle : "";
 
@@ -140,30 +151,26 @@ public class InfraRedGameManager : MonoBehaviour
             quoteBody.text = data != null ? data.quoteText : "";
     }
 
-
     private void UpdateWavelengthStage()
     {
         ScanStage stage = _currentScroll.stages[_currentStageIndex];
 
         if (HasHeldTarget(stage.Matches(scanInput.Wavelength)))
-            CompleteCurrentStage();
+            BeginExposureStage();
     }
 
-    private void UpdateExposureStage()
+
+    private void BeginExposureStage()
     {
-        float exposure = scanInput.Exposure;
-        bool insideTarget = exposure >= _currentScroll.exposureMin && exposure <= _currentScroll.exposureMax;
+        _state = ScanState.Exposure;
+        _timeInsideTarget = 0f;
+        _exposureStart = scanInput.Exposure;
 
-        if (!_exposureReady)
-        {
-            if (!insideTarget)
-                _exposureReady = true;
+        stageOverlay.sprite = _currentScroll.stageImages[_currentStageIndex];
+        SetOverlayAlpha(0f);
+        stageOverlay.enabled = true;
 
-            return;
-        }
-
-        if (HasHeldTarget(insideTarget))
-            CompleteScroll();
+        exposurePopup.SetActive(true);
     }
 
     private bool HasHeldTarget(bool insideTarget)
@@ -180,16 +187,22 @@ public class InfraRedGameManager : MonoBehaviour
 
     private void CompleteCurrentStage()
     {
+        scrollImage.sprite = stageOverlay.sprite;
+        stageOverlay.enabled = false;
+        exposurePopup.SetActive(false);
+
         stageCheckmarks[_currentStageIndex].SetActive(true);
         _currentStageIndex++;
         _timeInsideTarget = 0f;
 
-        if (_currentStageIndex >= _currentScroll.stages.Length)
+        if (_currentStageIndex == _currentScroll.stages.Length)
         {
-            _state = ScanState.Exposure;
-            _exposureReady = false;
+            _state = ScanState.FinalReveal;
+            StartCoroutine(RevealFinalImage());
+            return;
         }
 
+        _state = ScanState.Wavelength;
         ShowCurrentInstruction();
     }
 
@@ -199,12 +212,50 @@ public class InfraRedGameManager : MonoBehaviour
         _timeInsideTarget = 0f;
 
         scrollImage.sprite = _currentScroll.readableImage;
-        instructionText.text = "הסריקה הושלמה!";
-
-        scanControls.SetActive(false);
+        TMP_Text resultLabel = resultsBody != null ? resultsBody : instructionText;
+        resultLabel.text = string.IsNullOrWhiteSpace(_currentScroll.resultsText)
+            ? "הסריקה הושלמה!"
+            : _currentScroll.resultsText;
+        SetResultContentVisible(true);
         winPanel.SetActive(true);
 
         onScrollCompleted.Invoke();
+    }
+
+    private void SetResultContentVisible(bool showingResults)
+    {
+        if (scanCheckmarksRow != null)
+            scanCheckmarksRow.SetActive(!showingResults);
+        if (exposureInstruction != null)
+            exposureInstruction.SetActive(!showingResults);
+        if (scanActionLabel != null)
+            scanActionLabel.SetActive(!showingResults);
+        if (scanActionButton != null)
+            scanActionButton.SetActive(!showingResults);
+        if (resultQuotePanel != null)
+            resultQuotePanel.SetActive(showingResults &&
+                (!string.IsNullOrWhiteSpace(_currentScroll.quoteTitle) ||
+                 !string.IsNullOrWhiteSpace(_currentScroll.quoteText)));
+    }
+
+    private IEnumerator RevealFinalImage()
+    {
+        const float duration = 0.25f;
+
+        stageOverlay.sprite = _currentScroll.readableImage;
+        SetOverlayAlpha(0f);
+        stageOverlay.enabled = true;
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            yield return null;
+            elapsed += Time.deltaTime;
+            SetOverlayAlpha(Mathf.Clamp01(elapsed / duration));
+        }
+
+        stageOverlay.enabled = false;
+        CompleteScroll();
     }
 
     private void ShowCurrentInstruction()
@@ -259,8 +310,42 @@ public class InfraRedGameManager : MonoBehaviour
                 return false;
             }
         }
+        return true;
+    }
 
-        return data.exposureMin <= data.exposureMax;
+    private void UpdateExposureStage()
+    {
+        float exposure = scanInput.Exposure;
+        ExposureBand target = _currentScroll.stages[_currentStageIndex].requiredExposure;
+        bool inTarget = ExposureBands.FromValue(exposure) == target;
+
+        SetOverlayAlpha(inTarget ? 1f : GetExposureBlend(exposure, target));
+
+        if (HasHeldTarget(inTarget))
+            CompleteCurrentStage();
+    }
+
+    private float GetExposureBlend(float exposure, ExposureBand target)
+    {
+        ExposureBand startBand = ExposureBands.FromValue(_exposureStart);
+
+        if (startBand == target)
+            return 0f;
+
+        float targetEdge;
+        if ((int)startBand < (int)target)
+            targetEdge = target == ExposureBand.Mid ? 1f / 3f : 2f / 3f;
+        else
+            targetEdge = target == ExposureBand.Mid ? 2f / 3f : 1f / 3f;
+
+        return Mathf.InverseLerp(_exposureStart, targetEdge, exposure);
+    }
+
+    private void SetOverlayAlpha(float alpha)
+    {
+        Color color = stageOverlay.color;
+        color.a = alpha;
+        stageOverlay.color = color;
     }
 
     private void OnDisable()

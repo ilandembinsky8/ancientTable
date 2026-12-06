@@ -4,16 +4,19 @@ using UnityEngine;
 public class ScrollScanData : ScriptableObject
 {
     public string scrollTitle;
-    public Sprite thumbnail;
+
+    [Header("Scan Images")]
+    [Tooltip("Used for both the sidebar card and the starting scan preview")]
     public Sprite initialImage;
+
+    [Tooltip("Images shown after each wavelength checkmark. Match the order of Stages")]
+    public Sprite[] stageImages = new Sprite[4];
+
+    [Tooltip("Final image shown after the exposure check is complete")]
     public Sprite readableImage;
 
+    [Header("Scan Stages")]
     public ScanStage[] stages = new ScanStage[4];
-    [TextArea(3, 8)] public string cardDetails;
-
-    [Header("Final Exposure Target")]
-    [Range(0f, 1f)] public float exposureMin = 0.4f;
-    [Range(0f, 1f)] public float exposureMax = 0.6f;
 
     [Header("Results Content")]
     [TextArea(2, 5)] public string resultsText;
@@ -22,6 +25,7 @@ public class ScrollScanData : ScriptableObject
     public Sprite blackAndWhiteImage;
 
     [Header("Sidebar Details")]
+    [TextArea(3, 8)] public string cardDetails;
     public string site;
     public string compositionType;
     public string writtenLanguage;

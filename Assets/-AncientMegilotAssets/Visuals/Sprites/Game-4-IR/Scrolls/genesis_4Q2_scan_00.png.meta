@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b8a8a6d1e54ecd046b9f22fa0115cb23
+guid: e903b1de263be7d469001f2fcfb2759c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 679250546767416547
-    second: scroll-image-03_0
+      213: -7160770676216045144
+    second: genesis_4Q2_scan_00_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: scroll-image-03_0
+      name: genesis_4Q2_scan_00_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 0
-        width: 253
-        height: 90
+        x: 27
+        y: 18
+        width: 718
+        height: 399
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3eccf8106ce2d6900800000000000000
-      internalID: 679250546767416547
+      spriteID: 8a1eb166205df9c90800000000000000
+      internalID: -7160770676216045144
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      scroll-image-03_0: 679250546767416547
+      genesis_4Q2_scan_00_0: -7160770676216045144
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

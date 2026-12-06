@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bea8349ce72d44046b543b680eef344a
+guid: e54431f35cfd3a64e8bb92a558dabccb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3070133950491857025
-    second: Black and white scroll_0
+      213: 5827166052032723543
+    second: psalms_11Q5_scan_04_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Black and white scroll_0
+      name: psalms_11Q5_scan_04_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 201
-        width: 720
-        height: 452
+        x: 14
+        y: 16
+        width: 741
+        height: 199
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1801febcf8e4b9a20800000000000000
-      internalID: 3070133950491857025
+      spriteID: 75a30a296a04ed050800000000000000
+      internalID: 5827166052032723543
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Black and white scroll_0: 3070133950491857025
+      psalms_11Q5_scan_04_0: 5827166052032723543
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

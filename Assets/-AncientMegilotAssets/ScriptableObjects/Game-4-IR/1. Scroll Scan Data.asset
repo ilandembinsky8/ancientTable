@@ -12,30 +12,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0b6ce42aa7cce842a4768fd6a89b02c, type: 3}
   m_Name: 1. Scroll Scan Data
   m_EditorClassIdentifier: Assembly-CSharp::ScrollScanData
-  scrollTitle: First scroll
-  thumbnail: {fileID: 21300000, guid: ae258595651ef7b42972db297015917f, type: 3}
-  initialImage: {fileID: 21300000, guid: ae258595651ef7b42972db297015917f, type: 3}
-  readableImage: {fileID: 21300000, guid: ae258595651ef7b42972db297015917f, type: 3}
+  scrollTitle: "\u05DE\u05D2\u05D9\u05DC\u05EA \u05EA\u05D4\u05D9\u05DC\u05D9\u05DD 5Q11"
+  initialImage: {fileID: -7452135509482897759, guid: 2d872ab1f23b25e4591b8381cc5db3c8, type: 3}
+  stageImages:
+  - {fileID: -7452135509482897759, guid: 2d872ab1f23b25e4591b8381cc5db3c8, type: 3}
+  - {fileID: -48276499013468715, guid: 756d1bbb06a955a40a7e51b0b65df53b, type: 3}
+  - {fileID: -8652341521556655943, guid: 4a3e7932a21d1604081397d03d7ade23, type: 3}
+  - {fileID: 849104287933256062, guid: a41072ee49e86f349b6d53f515819891, type: 3}
+  readableImage: {fileID: 5827166052032723543, guid: e54431f35cfd3a64e8bb92a558dabccb, type: 3}
   stages:
   - stageName: Red
     indicatorColor: {r: 1, g: 0, b: 0, a: 1}
+    requiredExposure: 2
     wavelengthMin: 0.75
     wavelengthMax: 0.95
   - stageName: Yellow
     indicatorColor: {r: 1, g: 0.98708653, b: 0.103773475, a: 1}
+    requiredExposure: 0
     wavelengthMin: 0.48
     wavelengthMax: 0.6
   - stageName: Green
     indicatorColor: {r: 0.13396227, g: 1, b: 0.16610298, a: 1}
+    requiredExposure: 2
     wavelengthMin: 0.3
     wavelengthMax: 0.45
   - stageName: Purple
     indicatorColor: {r: 0.5626332, g: 0.035848916, b: 1, a: 1}
+    requiredExposure: 0
     wavelengthMin: 0
     wavelengthMax: 0.12
-  exposureMin: 0.4
-  exposureMax: 0.6
   resultsText: "\u05D6\u05D4\u05D5 \u05D8\u05E7\u05E1\u05D8 \u05DE\u05EA\u05D5\u05DA \u05DE\u05D2\u05D9\u05DC\u05EA \u05D3\u05D1\u05E8\u05D9 \u05D3\u05E0\u05D9\u05D0\u05DC\n\u05D4\u05D8\u05E7\u05E1\u05D8 \u05E9\u05D4\u05EA\u05D2\u05DC\u05D4 \u05D1\u05E7\u05D5\u05DE\u05E8\u05D0\u05DF \u05DE\u05E2\u05E8\u05D4 4 \u05D4\u05D9\u05E0\u05D5 \u05D1\u05D4\u05E9\u05E8\u05D0\u05EA \u05D4\u05DE\u05E7\u05E8\u05D0 \u05E9\u05E0\u05DB\u05EA\u05D1 \u05D1\u05D9\u05DE\u05D9 \u05D4\u05D1\u05D9\u05EA \u05D4\u05E9\u05E0\u05D9 \u05D5\u05E0\u05D7\u05E9\u05E3 \u05D4\u05D5\u05D3\u05D5\u05EA \u05DC\u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05D4 \u05E9\u05E4\u05D5\u05EA\u05D7\u05D4 \u05D1\u05DE\u05E2\u05D1\u05D3\u05D5\u05EA \u05E0\u05D0\u05E1\"\u05D0, \u05E9\u05DE\u05D2\u05DC\u05D4 \u05D1\u05E4\u05D9\u05E1\u05D5\u05EA \u05E2\u05D5\u05E8 \u05E9\u05D7\u05D5\u05E8\u05D5\u05EA \u05D5\u05D1\u05DC\u05EA\u05D9 \u05E7\u05E8\u05D9\u05D0\u05D5\u05EA \u05D0\u05EA \u05D4\u05D8\u05E7\u05E1\u05D8 \u05E9\u05DE\u05E1\u05EA\u05EA\u05E8 \u05D1\u05D4\u05DF"
   quoteTitle: "\"\u05D0\u05E9\u05D9\u05E8\u05D4 \u05DC\u05D4' \u05D1\u05D7\u05D9\u05D9 \u05D0\u05D6\u05DE\u05E8\u05D4 \u05D4' \u05D1\u05E2\u05D5\u05D3\u05D9\""
   quoteText: "\u05E4\u05E1\u05D5\u05E7 \u05D6\u05D4 \u05DE\u05E1\u05E4\u05E8 \u05EA\u05D4\u05D9\u05DC\u05D9\u05DD \u05E0\u05D7\u05E9\u05E3 \u05D4\u05D5\u05D3\u05D5\u05EA \u05DC\u05D8\u05DB\u05E0\u05D5\u05DC\u05D5\u05D2\u05D9\u05D4 \u05E9\u05E4\u05D5\u05EA\u05D7\u05D4 \u05D1\u05DE\u05E2\u05D1\u05D3\u05D5\u05EA \u05E0\u05D0\u05E1\"\u05D0, \u05E9\u05DE\u05D2\u05DC\u05D4 \u05D1\u05E4\u05D9\u05E1\u05D5\u05EA \u05E2\u05D5\u05E8 \u05E9\u05D7\u05D5\u05E8\u05D5\u05EA \u05D5\u05D1\u05DC\u05EA\u05D9 \u05E7\u05E8\u05D9\u05D0\u05D5\u05EA \u05D0\u05EA \u05D4\u05D8\u05E7\u05E1\u05D8 \u05E9\u05DE\u05E1\u05EA\u05EA\u05E8 \u05D1\u05D4\u05DF"
-  blackAndWhiteImage: {fileID: 3070133950491857025, guid: bea8349ce72d44046b543b680eef344a, type: 3}
+  blackAndWhiteImage: {fileID: -48276499013468715, guid: 756d1bbb06a955a40a7e51b0b65df53b, type: 3}
+  cardDetails: 
+  site: 
+  compositionType: 
+  writtenLanguage: 
+  period: 
+  handwritingType: 
+  script: 
+  material: 
