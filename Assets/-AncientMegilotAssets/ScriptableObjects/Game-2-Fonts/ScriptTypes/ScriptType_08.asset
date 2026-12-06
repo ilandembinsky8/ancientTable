@@ -17,3 +17,4 @@ MonoBehaviour:
   sampleText: 8
   sampleGlyph: {fileID: 21300000, guid: e1a2095735e25a74a847c8c8d46ac450, type: 3}
   displayFont: {fileID: 0}
+  legend: {fileID: 11400000, guid: e64cadb6e1429c648b5d43a3e4e795da, type: 2}

@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FontScrollHandler
   _scrollImage: {fileID: 1458261990065182792}
+  highlightsObject: {fileID: 5448753896779140102}
   _onScrollShown:
     m_PersistentCalls:
       m_Calls: []

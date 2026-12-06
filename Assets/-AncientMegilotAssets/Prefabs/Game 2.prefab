@@ -954,9 +954,25 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
+--- !u!114 &997483183644040437 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1588045320363474357, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
+  m_PrefabInstance: {fileID: 2008072607579709760}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1590fd5cc35825649b1e6152e7b9d73f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LegendHandler
 --- !u!1 &2591450069244018395 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4046683818626146203, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
+  m_PrefabInstance: {fileID: 2008072607579709760}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5806979041914266879 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5424748245795145151, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
   m_PrefabInstance: {fileID: 2008072607579709760}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &9194328956666614943 stripped
@@ -3604,11 +3620,12 @@ MonoBehaviour:
   _gameMainPrefab: {fileID: 4792035201985002529}
   leftContainer: {fileID: 2591450069244018395}
   translationGameContainer: {fileID: 8074180063138943534}
-  leftKeyboard: {fileID: 3436926094180466538, guid: efd174ddcf156fc4aa25c9c2dde4e2ec, type: 3}
+  fontSelectContainer: {fileID: 5806979041914266879}
   keyboardOverlay: {fileID: 8074180063138943534}
   endScreenPopup: {fileID: 378236979150846015}
-  content: {fileID: 0}
-  fontScrollHandler: {fileID: 0}
+  content: {fileID: 11400000, guid: 343bc2a301847864d80bf046bc161251, type: 2}
+  fontScrollHandler: {fileID: 4244345286059537047}
+  legendHandler: {fileID: 997483183644040437}
   wordingManager: {fileID: 2103388265520122096}
 --- !u!224 &5850228836895020941 stripped
 RectTransform:

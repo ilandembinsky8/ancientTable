@@ -5,11 +5,13 @@ public class Game2Manager : GameManagerBase
     [Header("Game 2")]
     [SerializeField] GameObject leftContainer;
     [SerializeField] GameObject translationGameContainer;
-    [SerializeField] GameObject leftKeyboard;
+    [SerializeField] GameObject fontSelectContainer;
     [SerializeField] GameObject keyboardOverlay;
     [SerializeField] GameObject endScreenPopup;
     [SerializeField] Game2ContentSO content;
     [SerializeField] FontScrollHandler fontScrollHandler;
+
+    [SerializeField] LegendHandler legendHandler;
     [SerializeField] WordingManager wordingManager;
 
     Game2Identify game2Identify;
@@ -31,8 +33,9 @@ public class Game2Manager : GameManagerBase
     {
         base.Start();
         GameStart();
-        game2Identify = _gameMainPrefab.GetComponent<Game2Identify>();
-        game2Identify.GetHighlightsButton().onClick.AddListener(StartTranslateSegment);
+        //game2Identify = _gameMainPrefab.GetComponent<Game2Identify>();
+        //game2Identify.GetHighlightsButton().onClick.AddListener(StartTranslateSegment);
+        fontScrollHandler.GetHighlightsButton().onClick.AddListener(StartTranslateSegment);
     }
 
     // id = index of the chosen scroll in content.scrolls (same order as the side cards).
@@ -47,6 +50,8 @@ public class Game2Manager : GameManagerBase
         _defaultMainIntroductionContainer.gameObject.SetActive(true);
 
         leftContainer.SetActive(false);
+        fontSelectContainer.SetActive(true);
+        legendHandler.gameObject.SetActive(false);
         _gameMainPrefab.SetActive(false);
         keyboardOverlay.SetActive(false);
         endScreenPopup.SetActive(false);
@@ -63,8 +68,9 @@ public class Game2Manager : GameManagerBase
 
     public void StartTranslate() //show legend and segments to translate
     {
-        game2Identify.ShowHighlights();
-        //ShowLegend();
+        //game2Identify.ShowHighlights();
+        fontScrollHandler.ShowHighlights();
+        ShowLegend(fontScrollHandler.CurrentScroll.correctScript.legend);
         //translationGameContainer.SetActive(true);
     }
 
@@ -84,9 +90,10 @@ public class Game2Manager : GameManagerBase
         Start();
     }
 
-    void ShowLegend()
+    void ShowLegend(LegendSO legend)
     {
-        leftKeyboard.SetActive(true);
+        legendHandler.InitLegendButtons(legend);
+        legendHandler.gameObject.SetActive(true);
     }
 
     void ShowKeyboard()

@@ -19,6 +19,9 @@ public class ScriptTypeSO : ScriptableObject
     [Tooltip("Font that draws the sample letters in this script.")]
     public TMP_FontAsset displayFont;
 
+    [Tooltip("The legend SO for this script")]
+    public LegendSO legend;
+
     // Replaced by sampleText + displayFont. Kept for reference in case images are used again.
     // [Tooltip("Image of the sample letters.")]
     // public Sprite sampleSprite;

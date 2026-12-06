@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de49798af49c2244782222aee09e0b60, type: 3}
+  m_Name: Legend_03_Square-Hebrew
+  m_EditorClassIdentifier: Assembly-CSharp::LegendSO
+  letterSprites:
+  - {fileID: 21300000, guid: c6748b27ce0af7c4d8bb62dce86c4488, type: 3}
+  - {fileID: 21300000, guid: 9f4716f9f7b04af4c86c428b57763bfd, type: 3}
+  - {fileID: 21300000, guid: 14cc9e641c429d74f830fbd1f28d9d8b, type: 3}
+  - {fileID: 21300000, guid: f0661cd0cd3ee9a4a9a9f8bfb5524264, type: 3}
+  - {fileID: 21300000, guid: 5de7b1c0940e0f14b9a6bc2684980caa, type: 3}
+  - {fileID: 21300000, guid: 8be19c1b4ab7e92498467c449ca2a61f, type: 3}
+  - {fileID: 21300000, guid: 1a389391dfee6dd428a44b5e7d6dcb0b, type: 3}
+  - {fileID: 21300000, guid: 819d2f16e92b49a469ed8831ce00605a, type: 3}
+  - {fileID: 21300000, guid: dd545fa6aeb73984289643ac7ca37970, type: 3}
+  - {fileID: 21300000, guid: 272c7b9f08e63d54f8b81e6fd75e3fca, type: 3}
+  - {fileID: 21300000, guid: eb76bf7edb93c3348abd730bbc8a5bde, type: 3}
+  - {fileID: 21300000, guid: b40382d819628a04eafface48ee7b513, type: 3}
+  - {fileID: 21300000, guid: dd3c36608296ed342bba277dccde40ab, type: 3}
+  - {fileID: 21300000, guid: 7c4e25bce3cdb73469d2f8e34a7d0dc1, type: 3}
+  - {fileID: 21300000, guid: 0e40677a02e27214bbb6b9225a947e22, type: 3}
+  - {fileID: 21300000, guid: 484a8eb684922a240b7d53d926aa276b, type: 3}
+  - {fileID: 21300000, guid: 49a33650ba7f89a4eb7e020a7879f258, type: 3}
+  - {fileID: 21300000, guid: f0deaff51ab494741aabbee8b95530b3, type: 3}
+  - {fileID: 21300000, guid: 8407fab8b0a6be94a9058b95b37521c2, type: 3}
+  - {fileID: 21300000, guid: e8b4aed58c1438f48aa8b03bfd835ad9, type: 3}
+  - {fileID: 21300000, guid: 801d512467d78754f83d1f6e6600eda8, type: 3}
+  - {fileID: 21300000, guid: bee4b363c40323f4096f498a1cb4fecb, type: 3}

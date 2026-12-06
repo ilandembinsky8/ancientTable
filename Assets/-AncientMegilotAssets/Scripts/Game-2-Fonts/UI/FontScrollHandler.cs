@@ -9,6 +9,8 @@ public class FontScrollHandler : MonoBehaviour
 {
     [Tooltip("Image that shows the scroll.")]
     [SerializeField] Image _scrollImage;
+    [SerializeField] HighlightsManager highlightsObject;
+
 
     [Header("Events")]
     [SerializeField] UnityEvent<ScrollSO> _onScrollShown;
@@ -42,4 +44,20 @@ public class FontScrollHandler : MonoBehaviour
     {
         return CurrentScroll != null && CurrentScroll.IsCorrect(script);
     }
+
+    public void Init(int scroll, Vector2[] highlights)
+    {
+        //highlightsObject.SetPositions(highlightPosArray);
+    }
+
+    public void ShowHighlights()
+    {
+        highlightsObject.gameObject.SetActive(true);
+    }
+
+    public Button GetHighlightsButton()
+    {
+        return highlightsObject.GetComponent<Button>();
+    }
+
 }
