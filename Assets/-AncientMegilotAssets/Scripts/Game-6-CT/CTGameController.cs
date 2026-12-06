@@ -11,6 +11,9 @@ public class CTGameController : MonoBehaviour
     [SerializeField] private Button activateButton;
     [SerializeField] private Image specimenImage;
 
+    [Header("Scan Sequence")]
+    [SerializeField] private Sprite[] scanFrames;
+
     [Header("Scanner")]
     [SerializeField] private CTScanner scanner;
     [SerializeField] private RectTransform scanTrack;
@@ -48,6 +51,7 @@ public class CTGameController : MonoBehaviour
     private readonly Vector3[] _corners = new Vector3[4];
     private int _selectedIndex = -1;
     private bool _scanning;
+    private int _lastScanFrameIndex = -1;
 
     //instructions text size
     private const float RESET_TEXT_WIDTH = 276f;
@@ -68,6 +72,7 @@ public class CTGameController : MonoBehaviour
         if (!_scanning)
             return;
 
+        UpdateScanFrame();
         Rect stripBounds = GetTrackBounds(scanStrip);
 
         for (int i = 0; i < regionRects.Length; i++)
@@ -137,10 +142,30 @@ public class CTGameController : MonoBehaviour
         activateButton.interactable = false;
         _scanning = true;
         scanner.SetScanning(true);
+        UpdateScanFrame();
+    }
+
+    private void UpdateScanFrame()
+    {
+        if (scanFrames == null || scanFrames.Length == 0)
+            return;
+
+        float scannerX = scanTrack.InverseTransformPoint(scanner.transform.position).x;
+
+        //the right edge is 0% all the way to the left edge which is 100%
+        float rightToLeft = Mathf.InverseLerp(scanTrack.rect.xMax, scanTrack.rect.xMin, scannerX);
+        int frameIndex = Mathf.RoundToInt(rightToLeft * (scanFrames.Length - 1));
+
+        if (frameIndex == _lastScanFrameIndex)
+            return;
+
+        _lastScanFrameIndex = frameIndex;
+        SetImage(detailPreview, scanFrames[frameIndex]);
     }
 
     private void ResetScan()
     {
+        _lastScanFrameIndex = -1;
         _scanning = false;
         scanner.SetScanning(false);
         scanner.ResetPosition();
@@ -262,7 +287,8 @@ public class CTGameController : MonoBehaviour
     {
         foreach (CTOptionSelect card in _spawnedCards)
         {
-
+            if (card != null)
+                card.SetSelected(card.Id == _selectedIndex);
         }
     }
 }
