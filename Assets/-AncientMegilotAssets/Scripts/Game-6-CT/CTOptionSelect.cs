@@ -12,12 +12,19 @@ public class CTOptionSelect : OptionSelectBase
     public void RefreshCard()
     {
         _optionHeaderText.text = specimen.displayName;
-        thumbnail.sprite = specimen.thumbnail;
+        if (thumbnail != null)
+            thumbnail.sprite = specimen.thumbnail;
     }
 
     public void SetSelected(bool selected)
     {
         if (selectionMark != null)
             selectionMark.SetActive(selected);
+    }
+
+    public void Bind(CTSpecimen data)
+    {
+        specimen = data;
+        RefreshCard();
     }
 }
