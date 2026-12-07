@@ -17,3 +17,4 @@ MonoBehaviour:
   catalogId: 4Q22 -4Q
   image: {fileID: 21300000, guid: bb87aa46cb539c74c94d16c3e5167bdd, type: 3}
   correctScript: {fileID: 11400000, guid: d2b7924c62eca4b4e8c42c28860c4a6d, type: 2}
+  _json: {fileID: 4900000, guid: 2ee6beadb8d2c0549909fb5a224ea648, type: 3}

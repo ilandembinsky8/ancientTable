@@ -7,7 +7,7 @@ public class Game2Manager : GameManagerBase
     [SerializeField] GameObject translationGameContainer;
     [SerializeField] GameObject fontSelectContainer;
     [SerializeField] GameObject keyboardOverlay;
-    [SerializeField] GameObject endScreenPopup;
+    [SerializeField] PopupWindow endScreenPopup;
     [SerializeField] Game2ContentSO content;
     [SerializeField] FontScrollHandler fontScrollHandler;
     [SerializeField] ScrollCenterScaler fontWheel;
@@ -67,7 +67,7 @@ public class Game2Manager : GameManagerBase
         legendHandler.gameObject.SetActive(false);
         _gameMainPrefab.SetActive(false);
         keyboardOverlay.SetActive(false);
-        endScreenPopup.SetActive(false);
+        //endScreenPopup.SetActive(false);
     }
 
     public void StartIdentify() //show scroll, magnifier and font selector
@@ -95,7 +95,13 @@ public class Game2Manager : GameManagerBase
     public void EndScreen() //lower keyboard
     {
         keyboardOverlay.SetActive(false);
-        endScreenPopup.SetActive(true);
+        ScrollData completedPuzzleData = fontScrollHandler.CurrentScroll.Data;
+
+        endScreenPopup.ActivatePopUp("בדיקה", completedPuzzleData.info, completedPuzzleData.nameHebrew,
+    completedPuzzleData.numberAndNameEnglish, completedPuzzleData.translation, completedPuzzleData.translationHeader,
+    completedPuzzleData.handwritingType, completedPuzzleData.site, completedPuzzleData.script,
+    completedPuzzleData.language, completedPuzzleData.material, completedPuzzleData.period);
+
     }
 
     public void RestartGame()

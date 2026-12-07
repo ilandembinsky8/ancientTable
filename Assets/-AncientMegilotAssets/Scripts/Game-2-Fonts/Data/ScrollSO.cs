@@ -19,5 +19,27 @@ public class ScrollSO : ScriptableObject
     [Tooltip("The script the player must choose to win.")]
     public ScriptTypeSO correctScript;
 
+    [Tooltip("JSON with the ScrollData fields.")]
+    [SerializeField] TextAsset _json;
+
+    ScrollData _data;
+
+    // Parsed from the JSON on first access.
+    public ScrollData Data
+    {
+        get
+        {
+            if (_data == null && _json != null) _data = JsonUtility.FromJson<ScrollData>(_json.text);
+            return _data;
+        }
+    }
+
+    //// Re-read the JSON after it was changed in the Inspector.
+    //void OnValidate()
+    //{
+    //    _data = null;
+    //}
+
+
     public bool IsCorrect(ScriptTypeSO script) => script != null && script == correctScript;
 }
