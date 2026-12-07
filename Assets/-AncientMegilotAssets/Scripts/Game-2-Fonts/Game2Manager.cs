@@ -67,6 +67,7 @@ public class Game2Manager : GameManagerBase
         legendHandler.gameObject.SetActive(false);
         _gameMainPrefab.SetActive(false);
         keyboardOverlay.SetActive(false);
+        endScreenPopup.DeactivatePopUp();
         //endScreenPopup.SetActive(false);
     }
 

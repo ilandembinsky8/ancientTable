@@ -34,11 +34,11 @@ public class ScrollSO : ScriptableObject
         }
     }
 
-    //// Re-read the JSON after it was changed in the Inspector.
-    //void OnValidate()
-    //{
-    //    _data = null;
-    //}
+    // Re-read the JSON after it was changed in the Inspector.
+    void OnValidate()
+    {
+        _data = null;
+    }
 
 
     public bool IsCorrect(ScriptTypeSO script) => script != null && script == correctScript;
