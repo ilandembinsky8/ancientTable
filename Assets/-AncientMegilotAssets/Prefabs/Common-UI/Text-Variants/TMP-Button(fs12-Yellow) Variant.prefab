@@ -97,6 +97,10 @@ PrefabInstance:
       value: 4Q22 -4Q
       objectReference: {fileID: 0}
     - target: {fileID: 8166587404339454646, guid: ecfc18cf9878551448093c7977ed1bd0, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 8166587404339454646, guid: ecfc18cf9878551448093c7977ed1bd0, type: 3}
       propertyPath: m_fontStyle
       value: 0
       objectReference: {fileID: 0}
@@ -122,11 +126,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8166587404339454646, guid: ecfc18cf9878551448093c7977ed1bd0, type: 3}
       propertyPath: m_isRightToLeft
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8166587404339454646, guid: ecfc18cf9878551448093c7977ed1bd0, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4280395481
+      objectReference: {fileID: 0}
+    - target: {fileID: 8166587404339454646, guid: ecfc18cf9878551448093c7977ed1bd0, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -116,6 +116,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: TMP-Popup-RTL(fs14-Beige)
       objectReference: {fileID: 0}
+    - target: {fileID: 5592842862747380262, guid: 9ed2c09e4cda88e44a5a7c2497a917ea, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 6aa186f10a24b2d4880d0192d992ddb7, type: 2}
+    - target: {fileID: 5592842862747380262, guid: 9ed2c09e4cda88e44a5a7c2497a917ea, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -8322681699033272207, guid: 6aa186f10a24b2d4880d0192d992ddb7, type: 2}
+    - target: {fileID: 5592842862747380262, guid: 9ed2c09e4cda88e44a5a7c2497a917ea, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5858186396914106083, guid: 9ed2c09e4cda88e44a5a7c2497a917ea, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -296,6 +308,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5473507115857791259, guid: 8d5317725756aaf42bea60c10d0e63ca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6279280352686185950, guid: 8d5317725756aaf42bea60c10d0e63ca, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 2e92abb2c00b4154982b9b003d65dd1c, type: 2}
+    - target: {fileID: 6279280352686185950, guid: 8d5317725756aaf42bea60c10d0e63ca, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -8294399538337536077, guid: 2e92abb2c00b4154982b9b003d65dd1c, type: 2}
+    - target: {fileID: 6279280352686185950, guid: 8d5317725756aaf42bea60c10d0e63ca, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -101,6 +101,10 @@ PrefabInstance:
       value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 8227833543041629945, guid: f311d6a1c05844f4ea4fd823ca382b45, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 8227833543041629945, guid: f311d6a1c05844f4ea4fd823ca382b45, type: 3}
       propertyPath: m_fontColor.b
       value: 0.16470589
       objectReference: {fileID: 0}

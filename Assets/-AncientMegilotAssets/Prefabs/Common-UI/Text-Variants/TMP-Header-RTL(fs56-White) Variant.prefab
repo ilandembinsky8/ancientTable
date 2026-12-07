@@ -17,8 +17,12 @@ PrefabInstance:
       value: 56
       objectReference: {fileID: 0}
     - target: {fileID: 2412941344454695796, guid: 7b157faca8c6a9944b0a0cf1fe1fbb21, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3eaf710a096bd9248b27f0b6d35f8e6a, type: 2}
+    - target: {fileID: 2412941344454695796, guid: 7b157faca8c6a9944b0a0cf1fe1fbb21, type: 3}
       propertyPath: m_fontStyle
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2412941344454695796, guid: 7b157faca8c6a9944b0a0cf1fe1fbb21, type: 3}
       propertyPath: m_fontColor.b
@@ -39,6 +43,10 @@ PrefabInstance:
     - target: {fileID: 2412941344454695796, guid: 7b157faca8c6a9944b0a0cf1fe1fbb21, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4293717744
+      objectReference: {fileID: 0}
+    - target: {fileID: 2412941344454695796, guid: 7b157faca8c6a9944b0a0cf1fe1fbb21, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4444433604007071665, guid: 7b157faca8c6a9944b0a0cf1fe1fbb21, type: 3}
       propertyPath: m_Pivot.x
