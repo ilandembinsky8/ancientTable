@@ -3,21 +3,28 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Picker wheel for a vertical ScrollRect (put it on the same object as the ScrollRect):
-// - the item in the middle of the viewport is full size, items toward the edges get smaller
-// - when scrolling stops, the nearest item snaps to the center
-// - the centered item gets Unity's Select event (ISelectHandler), the previous one gets Deselect
+// - a fixed Center Mark sits still while the items scroll past it
+// - the item nearest the mark is full size, items further away get smaller
+// - the item over the mark gets OnCenterMarkEnter / OnCenterMarkExit (ICenterMarkHandler) while scrolling
+// - on release (or when the wheel stops) the nearest item snaps into the mark and gets Unity's
+//   Select event (ISelectHandler); the previous one gets Deselect
 public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IScrollHandler
 {
+    static readonly ExecuteEvents.EventFunction<ICenterMarkHandler> s_markEnter = (h, _) => h.OnCenterMarkEnter();
+    static readonly ExecuteEvents.EventFunction<ICenterMarkHandler> s_markExit = (h, _) => h.OnCenterMarkExit();
+
     [SerializeField] ScrollRect _scrollRect;
-    [Tooltip("Optional. Padded so the first and last items can scroll to the center.")]
+    [Tooltip("Optional. Padded so the first and last items can scroll to the mark.")]
     [SerializeField] VerticalLayoutGroup _contentLayout;
+    [Tooltip("Fixed mark the items snap into. Empty = the middle of the viewport.")]
+    [SerializeField] RectTransform _centerMark;
 
     [Header("Size")]
     [Tooltip("Scale of an item at the edge of the falloff distance.")]
     [SerializeField, Range(0.1f, 1f)] float _edgeScale = 0.75f;
-    [Tooltip("Distance from the center, in viewport heights, where the edge scale is reached. 0.5 = viewport edge.")]
+    [Tooltip("Distance from the mark, in viewport heights, where the edge scale is reached.")]
     [SerializeField, Range(0.1f, 1f)] float _falloff = 0.5f;
-    [Tooltip("How the size drops from center (0) to edge (1).")]
+    [Tooltip("How the size drops from the mark (0) to the edge (1).")]
     [SerializeField] AnimationCurve _curve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     [Header("Snap & Select")]
@@ -26,9 +33,9 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
     [SerializeField] bool _snapToCenter = true;
     [Tooltip("How fast the list slides into place.")]
     [SerializeField] float _snapSpeed = 12f;
-    [Tooltip("Snapping starts once the scroll speed drops below this.")]
+    [Tooltip("For the mouse wheel: snapping starts once the scroll speed drops below this.")]
     [SerializeField] float _snapVelocity = 60f;
-    [Tooltip("Wait this long after the last drag or wheel input before snapping.")]
+    [Tooltip("For the mouse wheel: wait this long after the last wheel tick before snapping.")]
     [SerializeField] float _snapDelay = 0.15f;
 
     readonly Vector3[] _corners = new Vector3[4];
@@ -38,9 +45,19 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
     bool _userMoved;
     float _lastInputTime;
     RectTransform _selected;
+    RectTransform _overMark;
 
     public void OnBeginDrag(PointerEventData eventData) { _dragging = true; MarkInput(); }
-    public void OnEndDrag(PointerEventData eventData) { _dragging = false; MarkInput(); }
+
+    // Released: stop the fling and snap the nearest item into the mark right away.
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        _dragging = false;
+        _userMoved = true;
+        _scrollRect.velocity = Vector2.zero;
+        _lastInputTime = float.NegativeInfinity;
+    }
+
     public void OnScroll(PointerEventData eventData) { MarkInput(); }
 
     void MarkInput()
@@ -69,9 +86,9 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
         }
 
         viewport.GetWorldCorners(_corners);
-        float centerY = (_corners[0].y + _corners[1].y) * 0.5f;
         float height = _corners[1].y - _corners[0].y;
         if (height <= 0f) return;
+        float markY = MarkWorldY();
 
         RectTransform nearest = null;
         float nearestOffset = float.MaxValue;
@@ -80,7 +97,7 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
         {
             if (!item.gameObject.activeSelf) continue;
 
-            float offset = centerY - item.TransformPoint(item.rect.center).y;
+            float offset = markY - item.TransformPoint(item.rect.center).y;
             float t = _curve.Evaluate(Mathf.Clamp01(Mathf.Abs(offset) / (height * _falloff)));
             item.localScale = Vector3.one * Mathf.Lerp(1f, _edgeScale, t);
 
@@ -91,8 +108,16 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
             }
         }
 
+        if (nearest != _overMark) SetOverMark(nearest);
+
         if (_snapToCenter && nearest != null && CanSnap())
             SnapTowards(nearest, nearestOffset, content, viewport);
+    }
+
+    float MarkWorldY()
+    {
+        if (_centerMark != null) return _centerMark.TransformPoint(_centerMark.rect.center).y;
+        return (_corners[0].y + _corners[1].y) * 0.5f;
     }
 
     bool CanSnap()
@@ -118,6 +143,14 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
         if (_userMoved && nearest != _selected) SelectItem(nearest);
     }
 
+    void SetOverMark(RectTransform item)
+    {
+        BaseEventData data = new BaseEventData(EventSystem.current);
+        if (_overMark != null) ExecuteEvents.Execute(_overMark.gameObject, data, s_markExit);
+        _overMark = item;
+        if (_overMark != null) ExecuteEvents.Execute(_overMark.gameObject, data, s_markEnter);
+    }
+
     void SelectItem(RectTransform item)
     {
         BaseEventData data = new BaseEventData(EventSystem.current);
@@ -126,16 +159,28 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
         ExecuteEvents.Execute(item.gameObject, data, ExecuteEvents.selectHandler);
     }
 
-    // Top/bottom padding of half the viewport (minus half an item) lets the end items reach the center.
+    // Forgets the chosen item, so the next scroll by the player chooses again (even the same item).
+    public void ClearSelection()
+    {
+        if (_selected != null)
+            ExecuteEvents.Execute(_selected.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.deselectHandler);
+        _selected = null;
+        _userMoved = false;
+    }
+
+    // Pads the content so the first and last items can reach the mark.
     void PadEnds(RectTransform content, RectTransform viewport)
     {
         if (content.childCount == 0) return;
 
         Canvas.ForceUpdateCanvases();
         float itemHeight = ((RectTransform)content.GetChild(0)).rect.height;
-        int pad = Mathf.Max(0, Mathf.RoundToInt((viewport.rect.height - itemHeight) * 0.5f));
-        _contentLayout.padding.top = pad;
-        _contentLayout.padding.bottom = pad;
+        Rect view = viewport.rect;
+        float markY = _centerMark != null
+            ? viewport.InverseTransformPoint(_centerMark.TransformPoint(_centerMark.rect.center)).y
+            : view.center.y;
+        _contentLayout.padding.top = Mathf.Max(0, Mathf.RoundToInt(view.yMax - markY - itemHeight * 0.5f));
+        _contentLayout.padding.bottom = Mathf.Max(0, Mathf.RoundToInt(markY - view.yMin - itemHeight * 0.5f));
         LayoutRebuilder.MarkLayoutForRebuild(content);
     }
 }

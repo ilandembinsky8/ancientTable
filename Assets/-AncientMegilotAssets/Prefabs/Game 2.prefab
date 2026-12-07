@@ -79,6 +79,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 521807877183331546}
     m_Modifications:
+    - target: {fileID: 257048457491153113, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 486254520630917035, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
     - target: {fileID: 2085886705292408887, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -970,6 +978,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4046683818626146203, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
   m_PrefabInstance: {fileID: 2008072607579709760}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2859493526366942550 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4355241784655893526, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
+  m_PrefabInstance: {fileID: 2008072607579709760}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb428acc9b182554db220de27bfc3348, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrollCenterScaler
 --- !u!1 &5806979041914266879 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5424748245795145151, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
@@ -988,6 +1007,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 521807877183331546}
     m_Modifications:
+    - target: {fileID: 257048457491153113, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 486254520630917035, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
     - target: {fileID: 2085886705292408887, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1190,6 +1217,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 521807877183331546}
     m_Modifications:
+    - target: {fileID: 257048457491153113, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 486254520630917035, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
     - target: {fileID: 2085886705292408887, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2680,6 +2715,10 @@ PrefabInstance:
       propertyPath: m_text
       value: "\u05D1\u05D7\u05E8\u05D5 \u05E7\u05D8\u05E2 \u05DC\u05E4\u05E2\u05E0\u05D5\u05D7"
       objectReference: {fileID: 0}
+    - target: {fileID: 1127888910679208323, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
     - target: {fileID: 1275512446928383227, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3625,6 +3664,7 @@ MonoBehaviour:
   endScreenPopup: {fileID: 378236979150846015}
   content: {fileID: 11400000, guid: 343bc2a301847864d80bf046bc161251, type: 2}
   fontScrollHandler: {fileID: 4244345286059537047}
+  fontWheel: {fileID: 2859493526366942550}
   legendHandler: {fileID: 997483183644040437}
   wordingManager: {fileID: 2103388265520122096}
 --- !u!224 &5850228836895020941 stripped
@@ -3645,6 +3685,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 521807877183331546}
     m_Modifications:
+    - target: {fileID: 257048457491153113, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 486254520630917035, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
     - target: {fileID: 2085886705292408887, guid: 377408c81e72e3640b8aa471984f0dbf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3927,6 +3975,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6281154040977219114, guid: 39a2f9c6cd0584541997cf411c4b65c5, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
     - target: {fileID: 7962693078176648517, guid: 39a2f9c6cd0584541997cf411c4b65c5, type: 3}
       propertyPath: m_Name
       value: NavigationBar

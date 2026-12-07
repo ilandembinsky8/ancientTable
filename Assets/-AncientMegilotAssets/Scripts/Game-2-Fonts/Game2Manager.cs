@@ -10,6 +10,7 @@ public class Game2Manager : GameManagerBase
     [SerializeField] GameObject endScreenPopup;
     [SerializeField] Game2ContentSO content;
     [SerializeField] FontScrollHandler fontScrollHandler;
+    [SerializeField] ScrollCenterScaler fontWheel;
 
     [SerializeField] LegendHandler legendHandler;
     [SerializeField] WordingManager wordingManager;
@@ -42,7 +43,19 @@ public class Game2Manager : GameManagerBase
     protected override void OnAnyLevelOptionSelected(int id)
     {
         base.OnAnyLevelOptionSelected(id);
-        if (content != null && id >= 0 && id < content.scrolls.Count) fontScrollHandler.ShowScroll(content.scrolls[id]);
+        if (content == null || id < 0 || id >= content.scrolls.Count) return;
+        ResetToIdentify();
+        fontScrollHandler.ShowScroll(content.scrolls[id]);
+    }
+
+    // A new scroll was chosen: back to the font choice, whatever step the last scroll reached.
+    void ResetToIdentify()
+    {
+        fontSelectContainer.SetActive(true);
+        legendHandler.gameObject.SetActive(false);
+        keyboardOverlay.SetActive(false);
+        fontScrollHandler.HideHighlights();
+        if (fontWheel != null) fontWheel.ClearSelection();
     }
 
     public void GameStart()
@@ -93,6 +106,7 @@ public class Game2Manager : GameManagerBase
     void ShowLegend(LegendSO legend)
     {
         legendHandler.InitLegendButtons(legend);
+        fontSelectContainer.SetActive(false); // the font list makes way for the legend
         legendHandler.gameObject.SetActive(true);
     }
 

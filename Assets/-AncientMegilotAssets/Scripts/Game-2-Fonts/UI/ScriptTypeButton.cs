@@ -5,16 +5,16 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Fills a font item on Start from the ScriptTypeSO whose id matches _scriptTypeId.
-// Selected by the wheel (ScrollCenterScaler) when it locks in the center, not by clicking:
-// shows the selected sprite and fires On Selected (e.g. FontScrollHandler.CheckScript).
-public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler
+// Chosen by the wheel (ScrollCenterScaler) when it snaps into the center mark, not by clicking:
+// fires On Selected (e.g. FontScrollHandler.CheckScript). While over the mark it hides its own
+// background, so the fixed gold mark behind the list shows through.
+public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler, ICenterMarkHandler
 {
     [SerializeField] UnityEvent<ScriptTypeSO> _onSelected;
 
     [Header("Highlight")]
+    [Tooltip("Hidden while the item is over the center mark.")]
     [SerializeField] Image _background;
-    [Tooltip("Sprite shown while this item is the selected one.")]
-    [SerializeField] Sprite _selectedSprite;
 
     [Header("Data")]
     [SerializeField] Game2ContentSO _content;
@@ -23,17 +23,10 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler
 
     [Header("Texts (optional)")]
     [SerializeField] TextMeshProUGUI _nameText;
-    [Tooltip("Shows sampleText in the script type's displayFont.")]
+    [Tooltip("Shows the script type's sample glyph.")]
     [SerializeField] Image _glyph;
 
     public ScriptTypeSO ScriptType { get; private set; }
-
-    Sprite _normalSprite;
-
-    void Awake()
-    {
-        if (_background != null) _normalSprite = _background.sprite;
-    }
 
     void Start()
     {
@@ -42,18 +35,19 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler
 
     public void OnSelect(BaseEventData eventData)
     {
-        SetHighlight(true);
         if (ScriptType != null) _onSelected.Invoke(ScriptType);
     }
 
-    public void OnDeselect(BaseEventData eventData)
+    public void OnDeselect(BaseEventData eventData) { }
+
+    public void OnCenterMarkEnter()
     {
-        SetHighlight(false);
+        if (_background != null) _background.enabled = false;
     }
 
-    void SetHighlight(bool on)
+    public void OnCenterMarkExit()
     {
-        if (_background != null) _background.sprite = on && _selectedSprite != null ? _selectedSprite : _normalSprite;
+        if (_background != null) _background.enabled = true;
     }
 
     // Can also be called right after Instantiate to give a spawned button its id.

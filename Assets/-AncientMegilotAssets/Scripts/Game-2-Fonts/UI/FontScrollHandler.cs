@@ -55,6 +55,11 @@ public class FontScrollHandler : MonoBehaviour
         highlightsObject.gameObject.SetActive(true);
     }
 
+    public void HideHighlights()
+    {
+        highlightsObject.gameObject.SetActive(false);
+    }
+
     public Button GetHighlightsButton()
     {
         return highlightsObject.GetComponent<Button>();
