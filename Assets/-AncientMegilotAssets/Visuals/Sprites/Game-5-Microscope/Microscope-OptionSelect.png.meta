@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 789bf8b9fc264684d804fc645ac770df
+guid: 5a9fb672685136b4688b36af314a877c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6599393753915515447
-    second: microscope-example_01_0
+      213: 8274983189098467124
+    second: Microscope-OptionSelect_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: microscope-example_01_0
+      name: Microscope-OptionSelect_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1920
-        height: 1080
+        width: 280
+        height: 200
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 732e01377a1c59b50800000000000000
-      internalID: 6599393753915515447
+      spriteID: 43f0b842e55a6d270800000000000000
+      internalID: 8274983189098467124
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      microscope-example_01_0: 6599393753915515447
+      Microscope-OptionSelect_0: 8274983189098467124
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
