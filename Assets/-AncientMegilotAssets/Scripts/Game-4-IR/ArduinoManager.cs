@@ -1,12 +1,14 @@
 using System;
+using System.IO;
 using System.IO.Ports;
 using UnityEngine;
 
 public class ArduinoManager : MonoBehaviour
 {
     [Header("Serial Port Settings")]
-    [SerializeField] private string portName = "COM9";
     [SerializeField] private int potentiometerValue;
+    [SerializeField] private string fallbackPortName = "COM9";
+    [SerializeField] private string activePortName;
 
     //properties
     public static ArduinoManager Instance { get; private set; }// Singleton instance
@@ -17,6 +19,12 @@ public class ArduinoManager : MonoBehaviour
     //private variables
     private SerialPort _port;
     private string _receivedText = "";
+
+    [Serializable]
+    private class ArduinoSettings
+    {
+        public string portName;
+    }
 
     private void Awake()
     {
@@ -34,15 +42,17 @@ public class ArduinoManager : MonoBehaviour
         HasReading = false;
         _receivedText = "";
 
+        activePortName = LoadPortName();
+
         try
         {
-            _port = new SerialPort(portName, 9600);
+            _port = new SerialPort(activePortName, 9600);
             _port.Open();
-            Debug.Log("Arduino connected!");
+            Debug.Log($"Arduino connected on {activePortName}.", this);
         }
         catch (Exception exception)
         {
-            Debug.LogError("Could not connect: " + exception.Message);
+            Debug.LogError($"Could not connect to {activePortName}: {exception.Message}", this);
             enabled = false;
         }
     }
@@ -95,6 +105,30 @@ public class ArduinoManager : MonoBehaviour
         {
             Debug.LogError("Arduino read failed: " + exception.Message);
             enabled = false;
+        }
+    }
+
+    private string LoadPortName()
+    {
+        string path = Path.Combine(Application.streamingAssetsPath, "arduino.json");
+
+        if (!File.Exists(path))
+            return fallbackPortName;
+
+        try
+        {
+            var settings = JsonDataLoader.Parse<ArduinoSettings>(File.ReadAllText(path), path);
+            return string.IsNullOrWhiteSpace(settings.portName) ? fallbackPortName : settings.portName.Trim();
+        }
+        catch (IOException exception)
+        {
+            Debug.LogWarning($"Could not read Arduino settings. Using {fallbackPortName}. {exception.Message}", this);
+            return fallbackPortName;
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            Debug.LogWarning($"Could not access Arduino settings. Using {fallbackPortName}. {exception.Message}", this);
+            return fallbackPortName;
         }
     }
 }
