@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c515670c3c670394ea972ae52c67a86f
+guid: 8bd10e26c35d08541a138ea141190b89
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6292523280400432574
-    second: CT_02__265-758_0
+      213: 5660724801976209499
+    second: scan-button_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CT_02__265-758_0
+      name: scan-button_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1920
-        height: 1080
+        width: 340
+        height: 85
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ebdb4259598835750800000000000000
-      internalID: 6292523280400432574
+      spriteID: b501901373fee8e40800000000000000
+      internalID: 5660724801976209499
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      CT_02__265-758_0: 6292523280400432574
+      scan-button_0: 5660724801976209499
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
