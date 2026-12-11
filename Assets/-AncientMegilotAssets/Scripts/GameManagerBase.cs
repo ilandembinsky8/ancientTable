@@ -66,7 +66,7 @@ public abstract class GameManagerBase : MonoBehaviour
     #region Navigation Methods
     public virtual void Home()
     {
-        Debug.Log("'Home' Not Implemented");
+        OnGameEnded();
     }
 
     public virtual void Help()
