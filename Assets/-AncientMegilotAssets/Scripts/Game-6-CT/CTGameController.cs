@@ -8,7 +8,6 @@ public class CTGameController : MonoBehaviour
 {
     [Header("Specimen selection")]
     [SerializeField] private CTSpecimen[] specimens;
-    [SerializeField] private Button activateButton;
     [SerializeField] private Image specimenImage;
 
     [Header("Scan Sequence")]
@@ -32,6 +31,7 @@ public class CTGameController : MonoBehaviour
     [SerializeField] private GameObject startContainerPanel;
     [SerializeField] private GameObject[] scrollOnlyResultObjects;
     [SerializeField] private GameObject coalResetButton;
+    [SerializeField] private RectTransform resultInfoContainer;
 
     [Header("Instructions")]
     [SerializeField] private Image detailPreview;
@@ -48,6 +48,8 @@ public class CTGameController : MonoBehaviour
     [SerializeField] private string scrollTitle = "Scroll";
     [SerializeField] private string coalTitle = "Coal";
 
+    //properties
+    public bool CanStartScan => _selectedIndex >= 0 && !_scanning && _regions.Length > 0;
 
     private CTOptionSelect[] _spawnedCards = new CTOptionSelect[0];
     private CTScanRegion[] _regions;
@@ -66,7 +68,6 @@ public class CTGameController : MonoBehaviour
         for (int i = 0; i < _regions.Length; i++)
             _regions[i] = new CTScanRegion();
 
-        activateButton.onClick.AddListener(StartScan);
         ResetToSelection();
     }
 
@@ -114,17 +115,20 @@ public class CTGameController : MonoBehaviour
         ResetScan();
     }
 
-    public void SelectSpecimen(int index)
+    public bool TrySelectSpecimen(int index)
     {
         if (index < 0 || index >= specimens.Length || specimens[index] == null)
-            return;
+            return false;
 
         _selectedIndex = index;
         ResetScan();
+        return true;
     }
 
     public void StartScan()
     {
+        if (!CanStartScan)
+            return;
         if (_selectedIndex < 0 || _scanning || _regions.Length == 0)
             return;
 
@@ -143,7 +147,6 @@ public class CTGameController : MonoBehaviour
         startContainerPanel.SetActive(true);
         smallPanel.SetActive(true);
         sequencelPanel.SetActive(true);
-        activateButton.interactable = false;
         scanStrip.gameObject.SetActive(true);
         _scanning = true;
         scanner.SetScanning(true);
@@ -198,7 +201,6 @@ public class CTGameController : MonoBehaviour
         smallPanel.SetActive(false);
         sequencelPanel.SetActive(false);
         resultPanel.SetActive(false);
-        activateButton.interactable = _selectedIndex >= 0;
         UpdateProgress();
     }
 
@@ -290,9 +292,8 @@ public class CTGameController : MonoBehaviour
             resultObject.SetActive(specimen.isScroll);
         }
         coalResetButton.SetActive(!specimen.isScroll);
-
+        resultInfoContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, specimen.isScroll ? 876f : 324f);
         resultPanel.SetActive(true);
-        activateButton.interactable = true;
     }
 
     private static void SetImage(Image image, Sprite sprite)
