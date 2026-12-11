@@ -180,6 +180,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3550726327326439985, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
     - target: {fileID: 3635286027992644752, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
       propertyPath: _buttonText
       value: 
@@ -344,7 +348,8 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3635286027992644752, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
     m_RemovedGameObjects:
     - {fileID: 1645126554842451198, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
     - {fileID: 1522165868924550501, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
@@ -463,15 +468,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eeb780eb9df777c45ae8eb1219a7a4f5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScrollCard
-  _onSelected:
-    m_PersistentCalls:
-      m_Calls: []
+  m_EditorClassIdentifier: Assembly-CSharp::OptionSelectScroll
+  _optionHeaderText: {fileID: 257048457491153113}
+  _selectButton: {fileID: -3912942606414158475}
+  _buttonText: {fileID: 486254520630917035}
   _content: {fileID: 11400000, guid: 343bc2a301847864d80bf046bc161251, type: 2}
-  _scrollId: 
-  _titleText: {fileID: 257048457491153113}
   _locationText: {fileID: 4101667910055820092}
-  _catalogIdText: {fileID: 486254520630917035}
 --- !u!224 &7697226619890825438 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6342620964911317558, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
@@ -688,6 +690,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7749744566736776500, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196996205437264552, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
+      propertyPath: m_isRightToLeft
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196996205437264552, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 8196996205437264552, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

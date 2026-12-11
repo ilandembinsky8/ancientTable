@@ -84,7 +84,7 @@ public class Game2Manager : GameManagerBase
     {
         //game2Identify.ShowHighlights();
         fontScrollHandler.ShowHighlights();
-        ShowLegend(fontScrollHandler.CurrentScroll.correctScript.legend);
+        ShowLegend(fontScrollHandler.CurrentScroll.correctScript);
         //translationGameContainer.SetActive(true);
     }
 
@@ -110,9 +110,9 @@ public class Game2Manager : GameManagerBase
         Start();
     }
 
-    void ShowLegend(LegendSO legend)
+    void ShowLegend(ScriptTypeSO scriptType)
     {
-        legendHandler.InitLegendButtons(legend);
+        legendHandler.InitLegendButtons(scriptType);
         fontSelectContainer.SetActive(false); // the font list makes way for the legend
         legendHandler.gameObject.SetActive(true);
     }
