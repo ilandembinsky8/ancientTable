@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -7,21 +6,19 @@ using UnityEngine;
 
 public class WordingManager : MonoBehaviour
 {
-    [Header("Content")]
-    [SerializeField] private List<string> sentences = new List<string>();
-
     [Header("Display")]
     [SerializeField] private Transform slotsParent;
     [SerializeField] private LetterSlot slotPrefab;
 
-    [Header("Completion")]
-    [SerializeField, Min(0)] private float nextSentenceDelay = 0.8f;
+    [Header("Keyboards")]
+    [SerializeField] private GameObject hebrewKeyboard;
+    [SerializeField] private GameObject greekKeyboard;
 
     //events
-    public event Action OnSentenceCompleted;
     public event Action OnAllSentencesCompleted;
 
     //properties
+    public static WordingManager Instance { get; private set; }
     public string CurrentSentence { get; private set; } = "";
     public IReadOnlyList<string> ExpectedCharacters => _expected;
     public IReadOnlyList<string> EnteredCharacters => _entered;
@@ -31,13 +28,23 @@ public class WordingManager : MonoBehaviour
     private readonly List<string> _entered = new List<string>();
 
     private List<string> _expected = new List<string>();
-    private int _sentenceIndex;
     private bool _transitioning;
+    private WordingLanguage _currentLanguage;
 
-
-    private void Start()
+    private void Awake()
     {
-        LoadSentence(0);
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     public void Append(string value)
@@ -87,21 +94,54 @@ public class WordingManager : MonoBehaviour
         }
 
         _transitioning = true;
-        OnSentenceCompleted?.Invoke();
-
-        if (IsLastSentence())
-            OnAllSentencesCompleted?.Invoke();
-        else
-            StartCoroutine(AdvanceAfterDelay());
+        OnAllSentencesCompleted?.Invoke();
     }
 
-    private IEnumerator AdvanceAfterDelay()
+    public void SetLanguage(WordingLanguage language)
     {
-        yield return new WaitForSeconds(nextSentenceDelay);
-        LoadSentence(_sentenceIndex + 1);
+        if (language != WordingLanguage.Hebrew && language != WordingLanguage.Greek)
+            return;
+
+        hebrewKeyboard.SetActive(false);
+        greekKeyboard.SetActive(false);
+
+        _currentLanguage = language;
+
+        switch (language)
+        {
+            case WordingLanguage.Hebrew:
+                hebrewKeyboard.SetActive(true);
+                break;
+
+            case WordingLanguage.Greek:
+                greekKeyboard.SetActive(true);
+                break;
+        }
+
+        ApplyWritingDirection();
     }
 
-    private void LoadSentence(int requestedIndex)
+    private void ApplyWritingDirection()
+    {
+        bool rightToLeft = _currentLanguage == WordingLanguage.Hebrew;
+
+        for (int i = 0; i < _slots.Count; i++)
+        {
+            int siblingIndex = rightToLeft ? _slots.Count - 1 - i : i;
+            _slots[i].transform.SetSiblingIndex(siblingIndex);
+        }
+    }
+
+    private void RefreshDisplay()
+    {
+        for (int i = 0; i < _slots.Count; i++)
+        {
+            bool hasInput = i < _entered.Count;
+            _slots[i].Display(hasInput ? _entered[i] : "", hasInput && _entered[i] == _expected[i]);
+        }
+    }
+
+    public void ClearWord()
     {
         foreach (LetterSlot slot in _slots)
         {
@@ -115,26 +155,15 @@ public class WordingManager : MonoBehaviour
 
         CurrentSentence = "";
         _transitioning = false;
+    }
 
-        if (sentences == null || sentences.Count == 0)
+    public void SetWord(string word)
+    {
+        ClearWord();
+        if (string.IsNullOrWhiteSpace(word))
             return;
 
-        // Skip empty entries and wrap at the end.
-        for (int offset = 0; offset < sentences.Count; offset++)
-        {
-            int index = (requestedIndex + offset) % sentences.Count;
-
-            if (string.IsNullOrWhiteSpace(sentences[index]))
-                continue;
-
-            _sentenceIndex = index;
-            CurrentSentence = sentences[index].Normalize(NormalizationForm.FormC);
-            break;
-        }
-
-        if (CurrentSentence.Length == 0)
-            return;
-
+        CurrentSentence = word.Normalize(NormalizationForm.FormC);
         _expected = Split(CurrentSentence);
 
         foreach (string element in _expected)
@@ -143,17 +172,8 @@ public class WordingManager : MonoBehaviour
             slot.Initialize(element == " ");
             _slots.Add(slot);
         }
-
+        ApplyWritingDirection();
         RefreshDisplay();
-    }
-
-    private void RefreshDisplay()
-    {
-        for (int i = 0; i < _slots.Count; i++)
-        {
-            bool hasInput = i < _entered.Count;
-            _slots[i].Display(hasInput ? _entered[i] : "", hasInput && _entered[i] == _expected[i]);
-        }
     }
 
     private static List<string> Split(string value)
@@ -165,16 +185,5 @@ public class WordingManager : MonoBehaviour
             result.Add(enumerator.GetTextElement());
 
         return result;
-    }
-
-    private bool IsLastSentence()
-    {
-        for (int i = _sentenceIndex + 1; i < sentences.Count; i++)
-        {
-            if (!string.IsNullOrWhiteSpace(sentences[i]))
-                return false;
-        }
-
-        return true;
     }
 }

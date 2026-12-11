@@ -16,7 +16,7 @@ public class IntroductionHandler : MonoBehaviour
 
     private void Awake()
     {
-        if (introduction_heb_button_text != null)
+        if (_buttonText != null)
             introduction_heb_button_text = _buttonText.text;
     }
 

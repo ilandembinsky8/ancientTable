@@ -8,7 +8,6 @@ public class CTGameController : MonoBehaviour
 {
     [Header("Specimen selection")]
     [SerializeField] private CTSpecimen[] specimens;
-    [SerializeField] private Button activateButton;
     [SerializeField] private Image specimenImage;
 
     [Header("Scan Sequence")]
@@ -30,10 +29,14 @@ public class CTGameController : MonoBehaviour
     [SerializeField] private GameObject sequencelPanel;
     [SerializeField] private GameObject scanControlsPanel;
     [SerializeField] private GameObject startContainerPanel;
+    [SerializeField] private GameObject[] scrollOnlyResultObjects;
+    [SerializeField] private GameObject coalResetButton;
+    [SerializeField] private RectTransform resultInfoContainer;
 
     [Header("Instructions")]
     [SerializeField] private Image detailPreview;
     [SerializeField] private TMP_Text explanationText;
+    [SerializeField] private RectTransform instructionImageRect;
     [SerializeField] private TextMeshProUGUI instructionsText;
     [SerializeField, TextArea] private string selectionInstructions;
 
@@ -45,6 +48,8 @@ public class CTGameController : MonoBehaviour
     [SerializeField] private string scrollTitle = "Scroll";
     [SerializeField] private string coalTitle = "Coal";
 
+    //properties
+    public bool CanStartScan => _selectedIndex >= 0 && !_scanning && _regions.Length > 0;
 
     private CTOptionSelect[] _spawnedCards = new CTOptionSelect[0];
     private CTScanRegion[] _regions;
@@ -63,7 +68,6 @@ public class CTGameController : MonoBehaviour
         for (int i = 0; i < _regions.Length; i++)
             _regions[i] = new CTScanRegion();
 
-        activateButton.onClick.AddListener(StartScan);
         ResetToSelection();
     }
 
@@ -111,21 +115,24 @@ public class CTGameController : MonoBehaviour
         ResetScan();
     }
 
-    public void SelectSpecimen(int index)
+    public bool TrySelectSpecimen(int index)
     {
         if (index < 0 || index >= specimens.Length || specimens[index] == null)
-            return;
+            return false;
 
         _selectedIndex = index;
         ResetScan();
+        return true;
     }
 
     public void StartScan()
     {
+        if (!CanStartScan)
+            return;
         if (_selectedIndex < 0 || _scanning || _regions.Length == 0)
             return;
 
-        ResetScan(); 
+        ResetScan();
         CTSpecimen specimen = specimens[_selectedIndex];
         SetImage(specimenImage, specimen.specimenImage);
         SetImage(scanPreview, specimen.scanPreview);
@@ -134,12 +141,13 @@ public class CTGameController : MonoBehaviour
         explanationText.text = specimen.scanInstructions;
 
         instructionsText.text = "הזיזו את הסורק לאורך הממצא";
+        instructionImageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, SCAN_TEXT_WIDTH);
         instructionsText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, SCAN_TEXT_WIDTH);
         scanControlsPanel.SetActive(true);
         startContainerPanel.SetActive(true);
         smallPanel.SetActive(true);
         sequencelPanel.SetActive(true);
-        activateButton.interactable = false;
+        scanStrip.gameObject.SetActive(true);
         _scanning = true;
         scanner.SetScanning(true);
         UpdateScanFrame();
@@ -168,6 +176,7 @@ public class CTGameController : MonoBehaviour
         _lastScanFrameIndex = -1;
         _scanning = false;
         scanner.SetScanning(false);
+        scanStrip.gameObject.SetActive(false);
         scanner.ResetPosition();
         StopAllCoroutines();
         foreach (CTScanRegion region in _regions)
@@ -185,13 +194,13 @@ public class CTGameController : MonoBehaviour
 
         instructionsText.text = "הניחו בעדינות את הממצא בסורק ה-CT";
         instructionsText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, RESET_TEXT_WIDTH);
+        instructionImageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, RESET_TEXT_WIDTH);
         explanationText.text = selectionInstructions;
         RefreshSelectionMarks();
 
         smallPanel.SetActive(false);
         sequencelPanel.SetActive(false);
         resultPanel.SetActive(false);
-        activateButton.interactable = _selectedIndex >= 0;
         UpdateProgress();
     }
 
@@ -231,9 +240,11 @@ public class CTGameController : MonoBehaviour
         while (region.Progress != target)
         {
             yield return null;
-            region.Progress = Mathf.MoveTowards(
-                region.Progress, target, Time.unscaledDeltaTime / duration);
-            if (UpdateProgress())
+            region.Progress = Mathf.MoveTowards(region.Progress, target, Time.unscaledDeltaTime / duration);
+            bool allRegionsComplete = UpdateProgress();
+            bool coalRegionComplete = touching && region.Progress >= 1f && !specimens[_selectedIndex].isScroll;
+
+            if (allRegionsComplete || coalRegionComplete)
             {
                 region.Routine = null;
                 ShowResult();
@@ -265,6 +276,7 @@ public class CTGameController : MonoBehaviour
     {
         _scanning = false;
         scanner.SetScanning(false);
+        StopAllCoroutines();
         smallPanel.SetActive(false);
         sequencelPanel.SetActive(false);
         scanControlsPanel.SetActive(false);
@@ -273,8 +285,15 @@ public class CTGameController : MonoBehaviour
         SetImage(resultImage, specimen.resultImage);
         resultTitle.text = specimen.isScroll ? scrollTitle : coalTitle;
         resultText.text = specimen.resultText;
+
+        //to differentiate between scroll and coal, we will show/hide certain UI elements based on the specimen type
+        foreach (GameObject resultObject in scrollOnlyResultObjects)
+        {
+            resultObject.SetActive(specimen.isScroll);
+        }
+        coalResetButton.SetActive(!specimen.isScroll);
+        resultInfoContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, specimen.isScroll ? 876f : 324f);
         resultPanel.SetActive(true);
-        activateButton.interactable = true;
     }
 
     private static void SetImage(Image image, Sprite sprite)

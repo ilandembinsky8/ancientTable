@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 0
@@ -376,6 +376,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -6314280339027303962, guid: ed1a65e8479bf9f43bc1bced05d215ba, type: 3}
     - target: {fileID: 6026742105975393383, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026742105975393383, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
       propertyPath: m_Maskable
       value: 0
       objectReference: {fileID: 0}
@@ -583,7 +587,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
   m_Padding:
     m_Left: 0
-    m_Right: 0
+    m_Right: 15
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
@@ -697,7 +701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
       propertyPath: m_margin.w
-      value: 10
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
       propertyPath: m_margin.x
@@ -709,7 +713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
       propertyPath: m_margin.z
-      value: 14
+      value: 6.5
       objectReference: {fileID: 0}
     - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
       propertyPath: m_fontColor.b
@@ -728,12 +732,20 @@ PrefabInstance:
       value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4280979656
       objectReference: {fileID: 0}
     - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8803223395410125747, guid: 2d55110d4be5cf94bb02ae0bb0f11e59, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
