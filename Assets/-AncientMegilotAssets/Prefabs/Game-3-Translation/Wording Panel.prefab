@@ -61,7 +61,7 @@ MonoBehaviour:
   m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
-  m_ReverseArrangement: 1
+  m_ReverseArrangement: 0
 --- !u!1 &4316779398283890617
 GameObject:
   m_ObjectHideFlags: 0
@@ -111,8 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df13eada8eddb9c4ea9e810e7dd9f98a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WordingManager
-  sentences:
-  - "\u05E9\u05DC\u05D5\u05DD"
   slotsParent: {fileID: 5586201105815059319}
   slotPrefab: {fileID: 7201246679424722110, guid: bd6ceda536556a6428d7961feedb16ee, type: 3}
-  nextSentenceDelay: 0.8
+  hebrewKeyboard: {fileID: 0}
+  greekKeyboard: {fileID: 0}

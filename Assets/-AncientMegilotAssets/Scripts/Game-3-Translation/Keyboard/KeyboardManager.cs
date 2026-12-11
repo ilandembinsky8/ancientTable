@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class KeyboardManager : MonoBehaviour
 {
-    [Header("Input")]
-    [SerializeField] private WordingManager wordingManager;
-
     [Header("Regular Letter Keys Only")]
     [SerializeField] private List<KeyboardChar> keyboardChars;
     [SerializeField] private TMP_FontAsset keyboardFont;
@@ -14,26 +11,22 @@ public class KeyboardManager : MonoBehaviour
 
     public void Append(string value)
     {
-        if (wordingManager != null)
-            wordingManager.Append(value);
+        WordingManager.Instance.Append(value);
     }
 
     public void DeleteLast()
     {
-        if (wordingManager != null)
-            wordingManager.DeleteLast();
+        WordingManager.Instance.DeleteLast();
     }
 
     public void Clear()
     {
-        if (wordingManager != null)
-            wordingManager.Clear();
+        WordingManager.Instance.Clear();
     }
 
     public void CheckAnswer()
     {
-        if (wordingManager != null)
-            wordingManager.CheckAnswer();
+        WordingManager.Instance.CheckAnswer();
     }
 
     private void OnValidate()
