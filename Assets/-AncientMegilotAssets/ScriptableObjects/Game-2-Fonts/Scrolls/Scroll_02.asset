@@ -17,3 +17,4 @@ MonoBehaviour:
   catalogId: 8Hev XII
   image: {fileID: 21300000, guid: c977635f8cfce604a8f22b1ef09e0fab, type: 3}
   correctScript: {fileID: 11400000, guid: 0678d15e8042706499a537acfa994a05, type: 2}
+  _json: {fileID: 4900000, guid: 6a2c87808f4943841b07e9482b779922, type: 3}

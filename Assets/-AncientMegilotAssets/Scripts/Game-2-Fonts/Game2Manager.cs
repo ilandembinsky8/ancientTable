@@ -90,16 +90,18 @@ public class Game2Manager : GameManagerBase
 
     public void StartTranslateSegment() //pull keyboard overlay and focus on segment
     {
+        wordingManager.SetLanguage(fontScrollHandler.CurrentScroll.correctScript.legend.language);
+        wordingManager.SetWord("A");
         keyboardOverlay.SetActive(true);
     }
 
     public void EndScreen() //lower keyboard
     {
         keyboardOverlay.SetActive(false);
-        ScrollData completedPuzzleData = fontScrollHandler.CurrentScroll.Data;
+        ScrollDataGame2 completedPuzzleData = fontScrollHandler.CurrentScroll.Data;
 
-        endScreenPopup.ActivatePopUp("בדיקה", completedPuzzleData.info, completedPuzzleData.nameHebrew,
-    completedPuzzleData.numberAndNameEnglish, completedPuzzleData.translation, completedPuzzleData.translationHeader,
+        endScreenPopup.ActivatePopUp("המשיכו במלאכת הפענוח", completedPuzzleData.info, completedPuzzleData.nameHebrew,
+    completedPuzzleData.codeName, completedPuzzleData.translation, completedPuzzleData.translationHeader,
     completedPuzzleData.handwritingType, completedPuzzleData.site, completedPuzzleData.script,
     completedPuzzleData.language, completedPuzzleData.material, completedPuzzleData.period);
 

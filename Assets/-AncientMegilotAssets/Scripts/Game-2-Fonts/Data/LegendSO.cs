@@ -5,5 +5,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Legend", menuName = "Ancient Megilot/Game 2/Legend")]
 public class LegendSO : ScriptableObject
 {
+    public WordingLanguage language;
     public List<Sprite> letterSprites;
 }

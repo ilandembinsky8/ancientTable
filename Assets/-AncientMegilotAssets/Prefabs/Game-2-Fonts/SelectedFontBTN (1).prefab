@@ -171,7 +171,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _background: {fileID: 4732089180079647618}
-  _selectedSprite: {fileID: -7095314115028417931, guid: bae813264df859d4a8dbc85124be3df6, type: 3}
   _content: {fileID: 11400000, guid: 343bc2a301847864d80bf046bc161251, type: 2}
   _scriptTypeId: 
   _nameText: {fileID: 9123328305590900521}
@@ -241,12 +240,24 @@ PrefabInstance:
       value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 1059186817400125808, guid: 45ebf521ba773db4786d55326b80c5b1, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b16d821d98502f14e818b9e2321a7528, type: 2}
+    - target: {fileID: 1059186817400125808, guid: 45ebf521ba773db4786d55326b80c5b1, type: 3}
       propertyPath: m_fontSizeBase
       value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 1059186817400125808, guid: 45ebf521ba773db4786d55326b80c5b1, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 114623238495448481, guid: b16d821d98502f14e818b9e2321a7528, type: 2}
+    - target: {fileID: 1059186817400125808, guid: 45ebf521ba773db4786d55326b80c5b1, type: 3}
       propertyPath: m_VerticalAlignment
       value: 4096
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059186817400125808, guid: 45ebf521ba773db4786d55326b80c5b1, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1324987663779687861, guid: 45ebf521ba773db4786d55326b80c5b1, type: 3}
       propertyPath: m_Pivot.x

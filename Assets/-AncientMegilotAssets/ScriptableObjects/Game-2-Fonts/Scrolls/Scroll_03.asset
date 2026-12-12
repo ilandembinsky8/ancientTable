@@ -17,3 +17,4 @@ MonoBehaviour:
   catalogId: Hev 57
   image: {fileID: 21300000, guid: c5af3324b76855c4491ba3227fc35036, type: 3}
   correctScript: {fileID: 11400000, guid: 29afa60c204b2b448be1997ae65fe59f, type: 2}
+  _json: {fileID: 4900000, guid: e6151d889ed1e6641afbf2f90a420fbf, type: 3}

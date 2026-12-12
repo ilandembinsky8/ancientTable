@@ -693,13 +693,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8196996205437264552, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 59988f50928dd2141aa6303709cdf48f, type: 2}
+    - target: {fileID: 8196996205437264552, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
       propertyPath: m_isRightToLeft
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8196996205437264552, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+      objectReference: {fileID: -8012882385365806291, guid: 59988f50928dd2141aa6303709cdf48f, type: 2}
     - target: {fileID: 8196996205437264552, guid: e3bd05c9fad00e644a5cb3ef760fc183, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0

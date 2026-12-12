@@ -22,14 +22,14 @@ public class ScrollSO : ScriptableObject
     [Tooltip("JSON with the ScrollData fields.")]
     [SerializeField] TextAsset _json;
 
-    ScrollData _data;
+    ScrollDataGame2 _data;
 
     // Parsed from the JSON on first access.
-    public ScrollData Data
+    public ScrollDataGame2 Data
     {
         get
         {
-            if (_data == null && _json != null) _data = JsonUtility.FromJson<ScrollData>(_json.text);
+            if (_data == null && _json != null) _data = JsonUtility.FromJson<ScrollDataGame2>(_json.text);
             return _data;
         }
     }

@@ -158,15 +158,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: TAP A LETTER TO HIGHLIGHT IN SCROLL
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6aa186f10a24b2d4880d0192d992ddb7, type: 2}
+  m_sharedMaterial: {fileID: -8322681699033272207, guid: 6aa186f10a24b2d4880d0192d992ddb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4288194736
-  m_fontColor: {r: 0.6901961, g: 0.65882355, b: 0.59607846, a: 1}
+    rgba: 4284045657
+  m_fontColor: {r: 0.34901962, g: 0.34901962, b: 0.34901962, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1889,6 +1889,14 @@ PrefabInstance:
       value: "\u05D1\u05D7\u05E8\u05D5 \u05E1\u05E8\u05D2\u05DC \u05DE\u05EA\u05D0\u05D9\u05DD"
       objectReference: {fileID: 0}
     - target: {fileID: 7756770896826609572, guid: 20f5aa27f4bb8a343930ea2029050315, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 73d5509dcfa037c44a6e74df3b36eac1, type: 2}
+    - target: {fileID: 7756770896826609572, guid: 20f5aa27f4bb8a343930ea2029050315, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -3849217289810155568, guid: 73d5509dcfa037c44a6e74df3b36eac1, type: 2}
+    - target: {fileID: 7756770896826609572, guid: 20f5aa27f4bb8a343930ea2029050315, type: 3}
       propertyPath: m_characterSpacing
       value: 40
       objectReference: {fileID: 0}
@@ -1899,6 +1907,10 @@ PrefabInstance:
     - target: {fileID: 7756770896826609572, guid: 20f5aa27f4bb8a343930ea2029050315, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7756770896826609572, guid: 20f5aa27f4bb8a343930ea2029050315, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8607548246233316193, guid: 20f5aa27f4bb8a343930ea2029050315, type: 3}
       propertyPath: m_Pivot.x
@@ -2840,9 +2852,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8257709676660159071, guid: bcb352b1579a0f64d8addf0b3c017309, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 2e92abb2c00b4154982b9b003d65dd1c, type: 2}
+    - target: {fileID: 8257709676660159071, guid: bcb352b1579a0f64d8addf0b3c017309, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+      objectReference: {fileID: -8294399538337536077, guid: 2e92abb2c00b4154982b9b003d65dd1c, type: 2}
+    - target: {fileID: 8257709676660159071, guid: bcb352b1579a0f64d8addf0b3c017309, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
