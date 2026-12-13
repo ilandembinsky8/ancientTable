@@ -6,12 +6,16 @@ using UnityEngine.UI;
 // - a fixed Center Mark sits still while the items scroll past it
 // - the item nearest the mark is full size, items further away get smaller
 // - the item over the mark gets OnCenterMarkEnter / OnCenterMarkExit (ICenterMarkHandler) while scrolling
+// - every item gets its distance from the mark each frame (ICenterDistanceHandler), to size its own content
 // - on release (or when the wheel stops) the nearest item snaps into the mark and gets Unity's
 //   Select event (ISelectHandler); the previous one gets Deselect
+// - Loop: the list wraps around endlessly (the rows are copied if one set can't fill the viewport)
 public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IScrollHandler
 {
     static readonly ExecuteEvents.EventFunction<ICenterMarkHandler> s_markEnter = (h, _) => h.OnCenterMarkEnter();
     static readonly ExecuteEvents.EventFunction<ICenterMarkHandler> s_markExit = (h, _) => h.OnCenterMarkExit();
+    static readonly ExecuteEvents.EventFunction<ICenterDistanceHandler> s_distance =
+        (h, d) => h.OnCenterDistance(((CenterDistanceEventData)d).Distance);
 
     [SerializeField] ScrollRect _scrollRect;
     [Tooltip("Optional. Padded so the first and last items can scroll to the mark.")]
@@ -20,10 +24,12 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
     [SerializeField] RectTransform _centerMark;
 
     [Header("Size")]
+    [Tooltip("Scale of the item on the mark. Above 1 it grows past the others. In Loop mode the neighbors make room for it, and for a center mark taller than a row.")]
+    [SerializeField, Range(1f, 2f)] float _centerScale = 1f;
     [Tooltip("Scale of an item at the edge of the falloff distance.")]
     [SerializeField, Range(0.1f, 1f)] float _edgeScale = 0.75f;
     [Tooltip("Distance from the mark, in viewport heights, where the edge scale is reached.")]
-    [SerializeField, Range(0.1f, 1f)] float _falloff = 0.5f;
+    [SerializeField, Range(0.05f, 1f)] float _falloff = 0.5f;
     [Tooltip("How the size drops from the mark (0) to the edge (1).")]
     [SerializeField] AnimationCurve _curve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
@@ -38,6 +44,10 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
     [Tooltip("For the mouse wheel: wait this long after the last wheel tick before snapping.")]
     [SerializeField] float _snapDelay = 0.15f;
 
+    [Header("Loop")]
+    [Tooltip("Scroll endlessly: the rows wrap around instead of stopping at the ends.")]
+    [SerializeField] bool _loop;
+
     readonly Vector3[] _corners = new Vector3[4];
     int _paddedChildCount = -1;
     bool _centeredOnce;
@@ -46,6 +56,14 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
     float _lastInputTime;
     RectTransform _selected;
     RectTransform _overMark;
+    CenterDistanceEventData _distanceData;
+
+    // Loop state: each row's place in the first layout, and the length of the whole wrapped list.
+    RectTransform[] _loopItems;
+    float[] _loopBaseY;
+    float _loopLength;
+    float _loopStride;
+    float _loopItemHeight;
 
     public void OnBeginDrag(PointerEventData eventData) { _dragging = true; MarkInput(); }
 
@@ -71,14 +89,18 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
         RectTransform content = _scrollRect.content;
         RectTransform viewport = _scrollRect.viewport;
 
+        if (_loop)
+        {
+            if (_loopItems == null && !InitLoop(content, viewport)) return;
+        }
         // Items may be spawned at runtime, so re-pad whenever the item count changes.
-        if (_contentLayout != null && content.childCount != _paddedChildCount)
+        else if (_contentLayout != null && content.childCount != _paddedChildCount)
         {
             PadEnds(content, viewport);
             _paddedChildCount = content.childCount;
         }
 
-        if (_startCentered && !_centeredOnce && content.childCount > 0)
+        if (!_loop && _startCentered && !_centeredOnce && content.childCount > 0)
         {
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             _scrollRect.verticalNormalizedPosition = 0.5f;
@@ -89,9 +111,11 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
         float height = _corners[1].y - _corners[0].y;
         if (height <= 0f) return;
         float markY = MarkWorldY();
+        if (_loop) WrapItems(content, markY);
 
         RectTransform nearest = null;
         float nearestOffset = float.MaxValue;
+        if (_distanceData == null) _distanceData = new CenterDistanceEventData(EventSystem.current);
 
         foreach (RectTransform item in content)
         {
@@ -99,7 +123,9 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
 
             float offset = markY - item.TransformPoint(item.rect.center).y;
             float t = _curve.Evaluate(Mathf.Clamp01(Mathf.Abs(offset) / (height * _falloff)));
-            item.localScale = Vector3.one * Mathf.Lerp(1f, _edgeScale, t);
+            item.localScale = Vector3.one * Mathf.Lerp(_centerScale, _edgeScale, t);
+            _distanceData.Distance = Mathf.Abs(offset) / height;
+            ExecuteEvents.Execute(item.gameObject, _distanceData, s_distance);
 
             if (Mathf.Abs(offset) < Mathf.Abs(nearestOffset))
             {
@@ -166,6 +192,62 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
             ExecuteEvents.Execute(_selected.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.deselectHandler);
         _selected = null;
         _userMoved = false;
+    }
+
+    // Freezes the first layout and takes over row placement, copying the rows until they
+    // are taller than the viewport plus a row on each end, so the seam is never in view.
+    bool InitLoop(RectTransform content, RectTransform viewport)
+    {
+        if (content.childCount == 0) return false;
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        int setCount = content.childCount;
+        float stride = setCount > 1
+            ? Mathf.Abs(content.GetChild(0).localPosition.y - content.GetChild(1).localPosition.y)
+            : ((RectTransform)content.GetChild(0)).rect.height;
+        if (stride <= 0f) return false;
+
+        int copies = Mathf.Max(0, Mathf.CeilToInt((viewport.rect.height + stride * 2f) / (setCount * stride)) - 1);
+        for (int c = 0; c < copies; c++)
+            for (int i = 0; i < setCount; i++)
+                Instantiate(content.GetChild(i).gameObject, content);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+
+        int count = content.childCount;
+        _loopItems = new RectTransform[count];
+        _loopBaseY = new float[count];
+        for (int i = 0; i < count; i++)
+        {
+            _loopItems[i] = (RectTransform)content.GetChild(i);
+            _loopBaseY[i] = _loopItems[i].localPosition.y;
+        }
+        _loopLength = count * stride;
+        _loopStride = stride;
+        _loopItemHeight = _loopItems[0].rect.height;
+
+        // From here this script places the rows; the ends no longer stop the scroll.
+        if (_contentLayout != null) _contentLayout.enabled = false;
+        _scrollRect.movementType = ScrollRect.MovementType.Unrestricted;
+        return true;
+    }
+
+    // Puts every row within half a list length of the mark, so the list has no ends.
+    // Rows near the mark are pushed apart to make room for the bigger center row, or for a
+    // center mark taller than a row, so the neighbors keep their gap to it.
+    void WrapItems(RectTransform content, float markWorldY)
+    {
+        float markLocal = content.InverseTransformPoint(new Vector3(0f, markWorldY, 0f)).y;
+        float half = _loopLength * 0.5f;
+        float room = (_centerScale - 1f) * _loopItemHeight * 0.5f;
+        if (_centerMark != null) room = Mathf.Max(room, (_centerMark.rect.height - _loopItemHeight) * 0.5f);
+        for (int i = 0; i < _loopItems.Length; i++)
+        {
+            float d = Mathf.Repeat(_loopBaseY[i] - markLocal + half, _loopLength) - half;
+            d += Mathf.Sign(d) * room * Mathf.Clamp01(Mathf.Abs(d) / _loopStride);
+            Vector3 p = _loopItems[i].localPosition;
+            p.y = markLocal + d;
+            _loopItems[i].localPosition = p;
+        }
     }
 
     // Pads the content so the first and last items can reach the mark.
