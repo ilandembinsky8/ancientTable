@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LegendHandler
   gridContainer: {fileID: 6435372509398061271}
-  legendButtonPrefab: {fileID: 7587855442355900604, guid: b3aaaad0cd158fa418f9bbba7d66262c, type: 3}
+  legendButtonPrefab: {fileID: 5127419447143236940, guid: b3aaaad0cd158fa418f9bbba7d66262c, type: 3}
   fontDisplayNameText: {fileID: 7825902175169745931}
 --- !u!1001 &522037778729614255
 PrefabInstance:

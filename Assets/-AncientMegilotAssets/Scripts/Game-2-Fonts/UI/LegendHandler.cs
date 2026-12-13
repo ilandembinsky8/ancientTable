@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class LegendHandler : MonoBehaviour
 {
     [SerializeField] Transform gridContainer;
-    [SerializeField] Button legendButtonPrefab;
+    [SerializeField] LegendKey legendButtonPrefab;
     [SerializeField] TextMeshProUGUI fontDisplayNameText;
 
     public void InitLegendButtons(ScriptTypeSO scriptType)
@@ -16,9 +16,10 @@ public class LegendHandler : MonoBehaviour
         for (int i = gridContainer.childCount - 1; i >= 0; i--)
             Destroy(gridContainer.GetChild(i).gameObject);
 
-        foreach (Sprite item in scriptType.legend.letterSprites)
+        for (int i = 0; i < scriptType.legend.letterSprites.Count; i++)
         {
-            Instantiate<Button>(legendButtonPrefab, gridContainer).image.sprite = item;
+            LegendKey lk = Instantiate(legendButtonPrefab, gridContainer);
+            lk.Init(scriptType.legend.language, i + 1, scriptType.legend.letterSprites[i]);
         }
     }
 }

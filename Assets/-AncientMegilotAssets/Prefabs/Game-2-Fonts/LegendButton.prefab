@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3760838235753164806}
   - component: {fileID: 2355837288638621714}
   - component: {fileID: 7587855442355900604}
+  - component: {fileID: 5127419447143236940}
   m_Layer: 5
   m_Name: LegendButton
   m_TagString: Untagged
@@ -119,4 +120,29 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2355837288638621714}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5127419447143236940}
+        m_TargetAssemblyTypeName: LegendKey, Assembly-CSharp
+        m_MethodName: HandleClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &5127419447143236940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7746465873686411354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc0ff1f39c60d84499fd29a3e516c1d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LegendKey
+  graphic: {fileID: 2355837288638621714}

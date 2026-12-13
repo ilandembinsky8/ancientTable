@@ -19,6 +19,6 @@ public static class Alphabet
         if (index < 1 || index > selectedLanguage.Length)
             throw new ArgumentOutOfRangeException(nameof(index), $"Position must be between 1 and {selectedLanguage.Length} for {language}.");
 
-        return selectedLanguage[index];
+        return selectedLanguage[index - 1];
     }
 }
