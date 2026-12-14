@@ -14,6 +14,10 @@ public class Game5Manager : GameManagerBase
     [SerializeField] GameObject _matchPanel;
     [SerializeField] GameObject _noMatchPanel;
 
+    [Header("Microscope")]
+    [Tooltip("Zoom images that switch to the selected scroll's animal stages.")]
+    [SerializeField] List<SpecimenStageScroller> _microscopes = new List<SpecimenStageScroller>();
+
     [Header("Samples")]
     [Tooltip("The sample rows, filled from Content.animals in the same order.")]
     [SerializeField] List<AnimalOption> _animalOptions = new List<AnimalOption>();
@@ -61,6 +65,11 @@ public class Game5Manager : GameManagerBase
         base.OnAnyLevelOptionSelected(id);
         _scroll = _content != null && id >= 0 && id < _content.scrolls.Count ? _content.scrolls[id] : null;
         ShowPanel(_selectAnimalPanel);
+
+        ScrollData data = _scroll != null ? _scroll.Data : null;
+        DnaAnimal animal = data != null ? _content.GetAnimal(data.dnaAnimal) : null;
+        foreach (SpecimenStageScroller microscope in _microscopes)
+            if (microscope != null) microscope.SetStages(animal != null ? animal.stages : null);
     }
 
     protected override void TryStartGame()

@@ -31,4 +31,18 @@ public class DnaAnimal
     public string description;
     public Sprite sequence;
     public Sprite photo;
+    [Tooltip("Microscope zoom stages for this animal's skin, from the whole scroll (first) to the closest zoom (last). " +
+             "Shown for scrolls whose dnaAnimal is this animal. Empty = the microscope keeps its own default stages.")]
+    public List<SpecimenStage> stages = new List<SpecimenStage>();
+}
+
+// One microscope zoom step: its image and the label shown on it.
+[Serializable]
+public class SpecimenStage
+{
+    public Sprite image;
+    [Tooltip("Label on this stage, e.g. הנך קרוב לגלות את רצף ה DNA של הממצא. Empty = no label. Write DNA normally.")]
+    [TextArea(1, 3)] public string message;
+    [Tooltip("Label at the top-right instead of the bottom-right.")]
+    public bool messageAtTop;
 }

@@ -21,13 +21,40 @@ MonoBehaviour:
     description: "\u05E8\u05E6\u05E3 DNA \u05E8\u05D0\u05E9\u05D5\u05DF - \u05DB\u05D1\u05E9"
     sequence: {fileID: -8713707695610681001, guid: 233c4ca80011c9c46813abffd5933aac, type: 3}
     photo: {fileID: 5360031805488374097, guid: eeae51d9a49847946a8cd6cb1ebbd905, type: 3}
+    stages: []
   - id: Bos
     nameHebrew: "\u05E4\u05E8\u05D4"
     description: "\u05E8\u05E6\u05E3 DNA \u05E9\u05E0\u05D9 - \u05E4\u05E8\u05D4"
     sequence: {fileID: 2279348358597184484, guid: c1031710da6fec441b9c049a400bf203, type: 3}
     photo: {fileID: 3116757463138898063, guid: 274e4a4df24980f4291d6c76ea3ca435, type: 3}
+    stages:
+    - image: {fileID: 21300000, guid: 8014629e58724fc48a576e769a16d5d0, type: 3}
+      message: 
+      messageAtTop: 0
+    - image: {fileID: 21300000, guid: 373b71cb1c27cc1488107aa4372c395b, type: 3}
+      message: "\u05D4\u05E0\u05DA \u05E7\u05E8\u05D5\u05D1 \u05DC\u05D2\u05DC\u05D5\u05EA \u05D0\u05EA \u05E8\u05E6\u05E3 \u05D4 DNA \u05E9\u05DC \u05D4\u05DE\u05DE\u05E6\u05D0"
+      messageAtTop: 0
+    - image: {fileID: 21300000, guid: 4148361d9ae27f544ae17abb2d2c94d3, type: 3}
+      message: "\u05D4\u05E0\u05DA \u05E7\u05E8\u05D5\u05D1 \u05DC\u05D2\u05DC\u05D5\u05EA \u05D0\u05EA \u05E8\u05E6\u05E3 \u05D4 DNA \u05E9\u05DC \u05D4\u05DE\u05DE\u05E6\u05D0"
+      messageAtTop: 0
+    - image: {fileID: 21300000, guid: 1a662d41b1699fa42b01e5b8fb814158, type: 3}
+      message: 
+      messageAtTop: 0
+    - image: {fileID: 21300000, guid: 4a2be686db14f9b42a418e88bca8d2da, type: 3}
+      message: "\u05D4\u05E0\u05DA \u05E7\u05E8\u05D5\u05D1 \u05DC\u05D2\u05DC\u05D5\u05EA \u05D0\u05EA \u05E8\u05E6\u05E3 \u05D4 DNA \u05E9\u05DC \u05D4\u05DE\u05DE\u05E6\u05D0"
+      messageAtTop: 0
+    - image: {fileID: 21300000, guid: d0077644d52683043b1f8d7cd6d44bea, type: 3}
+      message: "\u05D4\u05E0\u05DA \u05E7\u05E8\u05D5\u05D1 \u05DC\u05D2\u05DC\u05D5\u05EA \u05D0\u05EA \u05E8\u05E6\u05E3 \u05D4 DNA \u05E9\u05DC \u05D4\u05DE\u05DE\u05E6\u05D0"
+      messageAtTop: 0
+    - image: {fileID: 21300000, guid: f344c937590e2a1489fd02cb1ea5f0c2, type: 3}
+      message: 
+      messageAtTop: 0
+    - image: {fileID: 21300000, guid: e103eb9c4d9fed44d89b00225f0d0cdc, type: 3}
+      message: "\u05D7\u05E9\u05E4\u05EA \u05D0\u05EA \u05E8\u05E6\u05E3 \u05D4 DNA \u05E9\u05DC \u05D4\u05DE\u05DE\u05E6\u05D0"
+      messageAtTop: 1
   - id: Capra
     nameHebrew: "\u05E2\u05D6"
     description: "\u05E8\u05E6\u05E3 DNA \u05E9\u05DC\u05D9\u05E9\u05D9 - \u05E2\u05D6"
     sequence: {fileID: 574959378462332430, guid: 7f9d5a9c34d031d4e8d641529538cf18, type: 3}
     photo: {fileID: 1076757473464773546, guid: 179fef454acb2a746bb309c50b302761, type: 3}
+    stages: []
