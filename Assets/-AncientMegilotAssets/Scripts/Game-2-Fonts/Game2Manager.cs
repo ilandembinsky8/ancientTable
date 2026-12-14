@@ -11,6 +11,8 @@ public class Game2Manager : GameManagerBase
     [SerializeField] Game2ContentSO content;
     [SerializeField] FontScrollHandler fontScrollHandler;
     [SerializeField] ScrollCenterScaler fontWheel;
+    [Tooltip("Lens over the scroll. On only while identifying the script type (זיהוי סוג כתב).")]
+    [SerializeField] ScrollMagnifier scrollMagnifier;
 
     [SerializeField] LegendHandler legendHandler;
     [SerializeField] WordingManager wordingManager;
@@ -56,6 +58,12 @@ public class Game2Manager : GameManagerBase
         keyboardOverlay.SetActive(false);
         fontScrollHandler.HideHighlights();
         if (fontWheel != null) fontWheel.ClearSelection();
+        SetMagnifier(true);
+    }
+
+    void SetMagnifier(bool on)
+    {
+        if (scrollMagnifier != null) scrollMagnifier.enabled = on; // disabled = no pointer events, lens hidden
     }
 
     public void GameStart()
@@ -68,6 +76,7 @@ public class Game2Manager : GameManagerBase
         _gameMainPrefab.SetActive(false);
         keyboardOverlay.SetActive(false);
         endScreenPopup.DeactivatePopUp();
+        SetMagnifier(true);
         //endScreenPopup.SetActive(false);
     }
 
@@ -83,6 +92,7 @@ public class Game2Manager : GameManagerBase
     public void StartTranslate() //show legend and segments to translate
     {
         //game2Identify.ShowHighlights();
+        SetMagnifier(false); // the lens is only for identifying the script
         fontScrollHandler.ShowHighlights();
         ShowLegend(fontScrollHandler.CurrentScroll.correctScript);
         //translationGameContainer.SetActive(true);

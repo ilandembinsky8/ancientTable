@@ -20,6 +20,7 @@ public class ScrollData
     public string info;                  // מידע על המגילה
     public string translationHeader;     // כותרת של התרגום
     public string translation;           // תרגום של המגילה
+    public string dnaAnimal;             // בעל החיים שעורו שימש לקלף (Game 5). Matches a DnaAnimal id, e.g. "Bos".
 }
 
 [Serializable]
