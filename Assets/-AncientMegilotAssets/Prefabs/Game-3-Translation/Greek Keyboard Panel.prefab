@@ -63,7 +63,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cb06f97768e2ae4eb46983971db065b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyboardManager
-  wordingManager: {fileID: 0}
   keyboardChars:
   - {fileID: 5088568944747286000}
   - {fileID: 212690206355593238}
@@ -543,8 +542,16 @@ PrefabInstance:
       value: CH
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -744,6 +751,10 @@ PrefabInstance:
       value: "\u05DE\u05D7\u05E7"
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
       objectReference: {fileID: 0}
@@ -934,8 +945,16 @@ PrefabInstance:
       value: D
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1499
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -1133,6 +1152,10 @@ PrefabInstance:
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: label
       value: "\u05D1\u05D3\u05D5\u05E7"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
@@ -1361,8 +1384,16 @@ PrefabInstance:
       value: X
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -1562,8 +1593,16 @@ PrefabInstance:
       value: A
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1491
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -1763,8 +1802,16 @@ PrefabInstance:
       value: U
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1493
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -1964,8 +2011,16 @@ PrefabInstance:
       value: T
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1496
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 19
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -2165,8 +2220,16 @@ PrefabInstance:
       value: Omega
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1501
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -2366,8 +2429,16 @@ PrefabInstance:
       value: M
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -2567,8 +2638,16 @@ PrefabInstance:
       value: TH
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1497
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -2768,8 +2847,16 @@ PrefabInstance:
       value: Eth
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1511
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -2967,6 +3054,10 @@ PrefabInstance:
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: label
       value: "\u05E8\u05D5\u05D5\u05D7"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
@@ -3175,8 +3266,16 @@ PrefabInstance:
       value: Z
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -3376,8 +3475,16 @@ PrefabInstance:
       value: l
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -3577,8 +3684,16 @@ PrefabInstance:
       value: P
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -3778,8 +3893,16 @@ PrefabInstance:
       value: N
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -3979,8 +4102,16 @@ PrefabInstance:
       value: PS
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -4180,8 +4311,16 @@ PrefabInstance:
       value: S
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1490
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -4381,8 +4520,16 @@ PrefabInstance:
       value: B
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -4582,8 +4729,16 @@ PrefabInstance:
       value: PH
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1513
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 21
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -4783,8 +4938,16 @@ PrefabInstance:
       value: I
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1503
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -4992,8 +5155,16 @@ PrefabInstance:
       value: Epsilon
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1512
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -5197,8 +5368,16 @@ PrefabInstance:
       value: K
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1495
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -5396,6 +5575,14 @@ PrefabInstance:
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: label
       value: R
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -5595,8 +5782,16 @@ PrefabInstance:
       value: G
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1506
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -5800,8 +5995,16 @@ PrefabInstance:
       value: Omricon
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: language
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboardChar
       value: 1508
+      objectReference: {fileID: 0}
+    - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
+      propertyPath: alphabetIndex
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard

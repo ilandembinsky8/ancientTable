@@ -38,7 +38,7 @@ public class KeyboardButton : MonoBehaviour
         switch (action)
         {
             case KeyAction.Character:
-                keyboard.Append(_character.Label);
+                keyboard.Append(_character.InputValue);
                 break;
 
             case KeyAction.Space:

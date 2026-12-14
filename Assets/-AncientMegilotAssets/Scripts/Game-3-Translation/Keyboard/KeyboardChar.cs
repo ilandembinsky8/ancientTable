@@ -7,8 +7,15 @@ public class KeyboardChar : MonoBehaviour
     [SerializeField] private string label;
     [SerializeField] private TextMeshProUGUI charText;
 
-    public string Label => label;
+    [Header("Alphabet Mapping")]
+    [SerializeField] private WordingLanguage language;
+    [SerializeField, Min(0)] private int alphabetIndex;
 
+    //properties
+    public string Label => label;
+    public string InputValue => alphabetIndex == 0 ? label : Alphabet.GetLetter(language, alphabetIndex).ToString();
+    
+    
     public void SetFont(TMP_FontAsset font)
     {
         if (charText != null && font != null)

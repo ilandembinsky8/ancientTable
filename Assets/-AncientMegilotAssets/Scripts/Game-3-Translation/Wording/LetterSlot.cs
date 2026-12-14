@@ -20,6 +20,9 @@ public class LetterSlot : MonoBehaviour
 
         underline.gameObject.SetActive(!isSpace);
         //layout.preferredWidth = isSpace ? 24 : 44; //just default settings we did on the object itself already
+        layout.minWidth = isSpace ? 5 : 30;
+        layout.preferredWidth = isSpace ? 5 : 30;
+        layout.flexibleWidth = 0;
     }
 
     public void Display(string value, bool correct)

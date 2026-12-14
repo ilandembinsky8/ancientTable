@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class WordingManager : MonoBehaviour
 {
@@ -26,6 +27,7 @@ public class WordingManager : MonoBehaviour
     //private variables
     private readonly List<LetterSlot> _slots = new List<LetterSlot>();
     private readonly List<string> _entered = new List<string>();
+    private readonly List<GameObject> _gaps = new List<GameObject>();
 
     private List<string> _expected = new List<string>();
     private bool _transitioning;
@@ -124,12 +126,32 @@ public class WordingManager : MonoBehaviour
     private void ApplyWritingDirection()
     {
         bool rightToLeft = _currentLanguage == WordingLanguage.Hebrew;
+        int position = 0;
 
         for (int i = 0; i < _slots.Count; i++)
         {
-            int siblingIndex = rightToLeft ? _slots.Count - 1 - i : i;
-            _slots[i].transform.SetSiblingIndex(siblingIndex);
+            _slots[i].transform.SetSiblingIndex(rightToLeft ? 0 : position);
+            position++;
+
+            if (i < _slots.Count - 1 &&
+                _expected[i] != " " && _expected[i + 1] != " ")
+            {
+                GameObject gap = _gaps[CountGapsBefore(i)];
+                gap.transform.SetSiblingIndex(rightToLeft ? 0 : position);
+                position++;
+            }
         }
+    }
+
+    private int CountGapsBefore(int index)
+    {
+        int count = 0;
+
+        for (int i = 0; i < index; i++)
+            if (_expected[i] != " " && _expected[i + 1] != " ")
+                count++;
+
+        return count;
     }
 
     private void RefreshDisplay()
@@ -149,6 +171,13 @@ public class WordingManager : MonoBehaviour
             Destroy(slot.gameObject);
         }
 
+        foreach (GameObject gap in _gaps)
+        {
+            gap.SetActive(false);
+            Destroy(gap);
+        }
+
+        _gaps.Clear();
         _slots.Clear();
         _entered.Clear();
         _expected.Clear();
@@ -166,11 +195,27 @@ public class WordingManager : MonoBehaviour
         CurrentSentence = word.Normalize(NormalizationForm.FormC);
         _expected = Split(CurrentSentence);
 
-        foreach (string element in _expected)
+        for (int i = 0; i < _expected.Count; i++)
         {
+            bool isSpace = _expected[i] == " ";
+
             LetterSlot slot = Instantiate(slotPrefab, slotsParent);
-            slot.Initialize(element == " ");
+            slot.Initialize(isSpace);
             _slots.Add(slot);
+
+            // Add a gap only between two regular characters.
+            if (i < _expected.Count - 1 &&!isSpace && _expected[i + 1] != " ")
+            {
+                var gap = new GameObject("Letter Gap",typeof(RectTransform),typeof(LayoutElement));
+                gap.transform.SetParent(slotsParent, false);
+
+                var layout = gap.GetComponent<LayoutElement>();
+                layout.minWidth = 6;
+                layout.preferredWidth = 6;
+                layout.flexibleWidth = 0;
+
+                _gaps.Add(gap);
+            }
         }
         ApplyWritingDirection();
         RefreshDisplay();
