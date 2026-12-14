@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Scroll_4Q405
   m_EditorClassIdentifier: Assembly-CSharp::ScrollDataSO
   _json: {fileID: 4900000, guid: cce27c6847a0bbd47acb9ce994d655e5, type: 3}
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: 511e32af2c8380a4292319128a058ad3, type: 3}
   pieceSprites: []
