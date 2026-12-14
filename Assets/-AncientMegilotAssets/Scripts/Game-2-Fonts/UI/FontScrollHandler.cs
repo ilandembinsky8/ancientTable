@@ -52,6 +52,7 @@ public class FontScrollHandler : MonoBehaviour
 
     public void ShowHighlights()
     {
+        highlightsObject.InitHighlights(CurrentScroll.highlightPositions);
         highlightsObject.gameObject.SetActive(true);
     }
 

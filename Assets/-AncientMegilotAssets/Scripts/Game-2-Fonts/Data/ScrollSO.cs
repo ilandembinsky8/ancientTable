@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 // One scroll the player can pick to decipher.
@@ -15,6 +17,9 @@ public class ScrollSO : ScriptableObject
 
     [Tooltip("Scroll image shown in the main area.")]
     public Sprite image;
+
+    [Tooltip("Position of highlights indicating words to decipher")]
+    public Vector2[] highlightPositions;
 
     [Tooltip("The script the player must choose to win.")]
     public ScriptTypeSO correctScript;

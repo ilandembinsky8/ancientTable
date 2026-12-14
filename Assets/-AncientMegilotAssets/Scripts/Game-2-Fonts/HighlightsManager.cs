@@ -8,13 +8,11 @@ public class HighlightsManager : MonoBehaviour
 
     [SerializeField] Vector2[] highlightPositions;
 
-    private void Start()
+    public void InitHighlights(Vector2[] pos)
     {
-        Init(highlightPositions);
-    }
+        for (int i = transform.childCount - 1; i >= 0; i--)
+            Destroy(transform.GetChild(i).gameObject);
 
-    void Init(Vector2[] pos)
-    {
         for (int i = 0; i < pos.Length; i++)
         {
             Instantiate(highlightPrefab, transform).SetTextAndPos(i + 1, pos[i]);
