@@ -18,11 +18,17 @@ public class ScrollSO : ScriptableObject
     [Tooltip("Scroll image shown in the main area.")]
     public Sprite image;
 
+    public Sprite imageZoomed;
+
     [Tooltip("Position of highlights indicating words to decipher")]
     public Vector2[] highlightPositions;
 
     [Tooltip("The script the player must choose to win.")]
     public ScriptTypeSO correctScript;
+
+    public string targetSentence;
+
+    public Vector4[] targetWordsPosAndSize;
 
     [Tooltip("JSON with the ScrollData fields.")]
     [SerializeField] TextAsset _json;

@@ -17,8 +17,8 @@ public class Game2Manager : GameManagerBase
     [SerializeField] LegendHandler legendHandler;
     [SerializeField] WordingManager wordingManager;
 
-    Game2Identify game2Identify;
-    bool identifying;
+    [SerializeField] Game2Identify game2Identify;
+    ScrollSO _currentScroll;
 
     protected override void OnEnable()
     {
@@ -44,10 +44,12 @@ public class Game2Manager : GameManagerBase
     // id = index of the chosen scroll in content.scrolls (same order as the side cards).
     protected override void OnAnyLevelOptionSelected(int id)
     {
+        if (_isGameVariationSelected) return;
         base.OnAnyLevelOptionSelected(id);
         if (content == null || id < 0 || id >= content.scrolls.Count) return;
         ResetToIdentify();
-        fontScrollHandler.ShowScroll(content.scrolls[id]);
+        _currentScroll = content.scrolls[id];
+        fontScrollHandler.ShowScroll(_currentScroll);
     }
 
     // A new scroll was chosen: back to the font choice, whatever step the last scroll reached.
@@ -56,6 +58,7 @@ public class Game2Manager : GameManagerBase
         fontSelectContainer.SetActive(true);
         legendHandler.gameObject.SetActive(false);
         keyboardOverlay.SetActive(false);
+        game2Identify.HideZoomedImage();
         fontScrollHandler.HideHighlights();
         if (fontWheel != null) fontWheel.ClearSelection();
         SetMagnifier(true);
@@ -70,14 +73,20 @@ public class Game2Manager : GameManagerBase
     {
         _defaultMainIntroductionContainer.gameObject.SetActive(true);
 
+        DeactivatePanels();
+        SetMagnifier(true);
+    }
+
+    private void DeactivatePanels()
+    {
         leftContainer.SetActive(false);
         fontSelectContainer.SetActive(true);
         legendHandler.gameObject.SetActive(false);
         _gameMainPrefab.SetActive(false);
         keyboardOverlay.SetActive(false);
         endScreenPopup.DeactivatePopUp();
-        SetMagnifier(true);
-        //endScreenPopup.SetActive(false);
+        game2Identify.HideZoomedImage();
+        fontScrollHandler.HideHighlights();
     }
 
     public void StartIdentify() //show scroll, magnifier and font selector
@@ -85,8 +94,6 @@ public class Game2Manager : GameManagerBase
         _defaultMainIntroductionContainer.gameObject.SetActive(false);
         leftContainer.SetActive(true);
         _gameMainPrefab.SetActive(true);
-
-        identifying = true;
     }
 
     public void StartTranslate() //show legend and segments to translate
@@ -94,21 +101,25 @@ public class Game2Manager : GameManagerBase
         //game2Identify.ShowHighlights();
         SetMagnifier(false); // the lens is only for identifying the script
         fontScrollHandler.ShowHighlights();
-        ShowLegend(fontScrollHandler.CurrentScroll.correctScript);
+        ShowLegend(_currentScroll.correctScript);
         //translationGameContainer.SetActive(true);
     }
 
     public void StartTranslateSegment() //pull keyboard overlay and focus on segment
     {
-        wordingManager.SetLanguage(fontScrollHandler.CurrentScroll.correctScript.legend.language);
-        wordingManager.SetWord("A");
+        fontScrollHandler.HideHighlights();
+        wordingManager.SetLanguage(_currentScroll.correctScript.legend.language);
+        wordingManager.SetWord(_currentScroll.targetSentence);
+        game2Identify.SetupZoomedImage(_currentScroll.imageZoomed);
+        game2Identify.HighlightWords(_currentScroll.targetWordsPosAndSize);
         keyboardOverlay.SetActive(true);
     }
 
     public void EndScreen() //lower keyboard
     {
+        game2Identify.HideZoomedImage();
         keyboardOverlay.SetActive(false);
-        ScrollDataGame2 completedPuzzleData = fontScrollHandler.CurrentScroll.Data;
+        ScrollDataGame2 completedPuzzleData = _currentScroll.Data;
 
         endScreenPopup.ActivatePopUp("המשיכו במלאכת הפענוח", completedPuzzleData.info, completedPuzzleData.nameHebrew,
     completedPuzzleData.codeName, completedPuzzleData.translation, completedPuzzleData.translationHeader,
@@ -129,8 +140,9 @@ public class Game2Manager : GameManagerBase
         legendHandler.gameObject.SetActive(true);
     }
 
-    void ShowKeyboard()
+    protected override void OnGameEnded()
     {
-
+        DeactivatePanels();
+        base.OnGameEnded();
     }
 }

@@ -8,7 +8,7 @@ public class Highlight : MonoBehaviour
 
     public void SetTextAndPos(int n, Vector2 pos)
     {
-        numText.text = n.ToString();
+        numText.SetText("{0}", n);
         RectTransform rect = GetComponent<RectTransform>();
         rect.anchoredPosition = new Vector3(pos.x, -pos.y);
     }

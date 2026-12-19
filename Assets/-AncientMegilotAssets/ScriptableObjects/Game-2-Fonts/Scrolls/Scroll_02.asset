@@ -16,9 +16,15 @@ MonoBehaviour:
   location: "\u05DE\u05E2\u05E8\u05EA \u05E7\u05D5\u05DE\u05E8\u05D0\u05DF 4"
   catalogId: 8Hev XII
   image: {fileID: 21300000, guid: c977635f8cfce604a8f22b1ef09e0fab, type: 3}
+  imageZoomed: {fileID: 21300000, guid: d5c8ed4e315447e459f6322b52c739a1, type: 3}
   highlightPositions:
   - {x: 628, y: 263}
   - {x: 558, y: 477}
   - {x: 642, y: 512}
   correctScript: {fileID: 11400000, guid: 0678d15e8042706499a537acfa994a05, type: 2}
+  targetSentence: "\u0394\u0391\u039C\u0391\u03A3\u039A\u039F\u03A5 \u0399\u03A3\u03A1\u0391\u0397\u039B \u03A4\u03A5\u03A1\u039F\u03A3 "
+  targetWordsPosAndSize:
+  - {x: 571, y: 15, z: 222, w: 46}
+  - {x: 492, y: 174, z: 172, w: 54}
+  - {x: 595, y: 228, z: 158, w: 46}
   _json: {fileID: 4900000, guid: 6a2c87808f4943841b07e9482b779922, type: 3}
