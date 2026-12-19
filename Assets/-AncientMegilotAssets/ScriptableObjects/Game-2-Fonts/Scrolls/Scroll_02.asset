@@ -22,7 +22,7 @@ MonoBehaviour:
   - {x: 558, y: 477}
   - {x: 642, y: 512}
   correctScript: {fileID: 11400000, guid: 0678d15e8042706499a537acfa994a05, type: 2}
-  targetSentence: "\u0394\u0391\u039C\u0391\u03A3\u039A\u039F\u03A5 \u0399\u03A3\u03A1\u0391\u0397\u039B \u03A4\u03A5\u03A1\u039F\u03A3 "
+  targetSentence: "\u0394\u0391\u039C\u0391\u03A3\u039A\u039F\u03A5 \u0399\u03A3\u03A1\u0391\u0397\u039B \u03A4\u03A5\u03A1\u039F\u03A3"
   targetWordsPosAndSize:
   - {x: 571, y: 15, z: 222, w: 46}
   - {x: 492, y: 174, z: 172, w: 54}
