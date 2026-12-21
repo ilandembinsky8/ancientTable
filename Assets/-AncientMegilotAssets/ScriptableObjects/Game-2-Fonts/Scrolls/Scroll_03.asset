@@ -17,6 +17,30 @@ MonoBehaviour:
   catalogId: Hev 57
   image: {fileID: 21300000, guid: c5af3324b76855c4491ba3227fc35036, type: 3}
   imageZoomed: {fileID: 21300000, guid: 7188be75bc9977046a92522fadd60b85, type: 3}
+  cursorPositions:
+  - {x: 1216, y: 689}
+  - {x: 1203, y: 689}
+  - {x: 1183, y: 687}
+  - {x: 1147, y: 687}
+  - {x: 1113, y: 687}
+  - {x: 1101, y: 687}
+  - {x: 1082, y: 687}
+  - {x: 1064, y: 679}
+  - {x: 1043, y: 679}
+  - {x: 1019, y: 679}
+  - {x: 1009, y: 679}
+  - {x: 977, y: 676}
+  - {x: 957, y: 676}
+  - {x: 929, y: 676}
+  - {x: 916, y: 676}
+  - {x: 903, y: 676}
+  - {x: 882, y: 670}
+  - {x: 868, y: 670}
+  - {x: 830, y: 665}
+  - {x: 811, y: 665}
+  - {x: 785, y: 663}
+  - {x: 770, y: 663}
+  - {x: 752, y: 663}
   highlightPositions:
   - {x: 927, y: 396}
   correctScript: {fileID: 11400000, guid: 29afa60c204b2b448be1997ae65fe59f, type: 2}

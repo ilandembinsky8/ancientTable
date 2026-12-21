@@ -20,6 +20,8 @@ public class ScrollSO : ScriptableObject
 
     public Sprite imageZoomed;
 
+    public Vector2[] cursorPositions;
+
     [Tooltip("Position of highlights indicating words to decipher")]
     public Vector2[] highlightPositions;
 

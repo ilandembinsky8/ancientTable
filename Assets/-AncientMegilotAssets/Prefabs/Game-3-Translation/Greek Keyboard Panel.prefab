@@ -2832,7 +2832,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: label
-      value: Eth
+      value: Eta
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: language
@@ -2876,7 +2876,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8907748612380569792, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: m_text
-      value: Eth
+      value: Eta
       objectReference: {fileID: 0}
     - target: {fileID: 8907748612380569792, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: m_fontSize
@@ -3456,7 +3456,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: label
-      value: l
+      value: L
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: language
@@ -3468,7 +3468,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: alphabetIndex
-      value: 9
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 8732168939802547746, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: keyboard
@@ -3500,7 +3500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8907748612380569792, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: m_text
-      value: l
+      value: L
       objectReference: {fileID: 0}
     - target: {fileID: 8907748612380569792, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: m_fontSize
@@ -5948,7 +5948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: label
-      value: Omricon
+      value: Omicron
       objectReference: {fileID: 0}
     - target: {fileID: 8578256068363896272, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: language
@@ -5992,7 +5992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8907748612380569792, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: m_text
-      value: Omricon
+      value: Omicron
       objectReference: {fileID: 0}
     - target: {fileID: 8907748612380569792, guid: 51f9489faf1efc343830d53c5a967f62, type: 3}
       propertyPath: m_fontSize

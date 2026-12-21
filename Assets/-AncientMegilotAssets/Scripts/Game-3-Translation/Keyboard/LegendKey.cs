@@ -19,6 +19,11 @@ public class LegendKey : MonoBehaviour
     {
         if (letter == string.Empty)
             letter = Alphabet.GetLetter(language, id).ToString();
+        if (WordingManager.Instance == null)
+        {
+            Debug.LogError("wording manager is null");
+            return;
+        }
         WordingManager.Instance.Append(letter);
     }
 }

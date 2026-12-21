@@ -108,10 +108,10 @@ public class Game2Manager : GameManagerBase
     public void StartTranslateSegment() //pull keyboard overlay and focus on segment
     {
         fontScrollHandler.HideHighlights();
+        game2Identify.SetupZoomedImage(_currentScroll);
+        game2Identify.HighlightWords();
         wordingManager.SetLanguage(_currentScroll.correctScript.legend.language);
         wordingManager.SetWord(_currentScroll.targetSentence);
-        game2Identify.SetupZoomedImage(_currentScroll.imageZoomed);
-        game2Identify.HighlightWords(_currentScroll.targetWordsPosAndSize);
         keyboardOverlay.SetActive(true);
     }
 

@@ -8,28 +8,46 @@ public class Game2Identify : MonoBehaviour
     [SerializeField] Transform zoomedImageContainer;
     [SerializeField] RectTransform blurredImage;
     [SerializeField] SharpImageWindow sharpImageWindowPrefab;
+    [SerializeField] RectTransform cursor;
 
-    private Sprite _zoomedSprite;
+    private ScrollSO _currentScroll;
 
-    public void HighlightWords(Vector4[] wordPositions)
+    private void OnEnable()
     {
+        WordingManager.OnLetterSlotChange += MoveCursor;
+    }
+
+    private void OnDisable()
+    {
+        WordingManager.OnLetterSlotChange -= MoveCursor;
+    }
+
+    public void HighlightWords()
+    {
+        if (_currentScroll == null)
+        {
+            Debug.LogError("Scroll not assigned");
+            return;
+        }
+
         for (int i = zoomedImageContainer.childCount - 1; i > 0; i--)
             Destroy(zoomedImageContainer.GetChild(i).gameObject);
 
-        foreach (Vector4 posAndSize in wordPositions)
+        foreach (Vector4 posAndSize in _currentScroll.targetWordsPosAndSize)
         {
-            Instantiate(sharpImageWindowPrefab, zoomedImageContainer).Setup(posAndSize, blurredImage, _zoomedSprite);
+            Instantiate(sharpImageWindowPrefab, zoomedImageContainer).Setup(posAndSize, blurredImage, _currentScroll.imageZoomed);
         }
 
     }
 
-    public void SetupZoomedImage(Sprite zoomed)
+    public void SetupZoomedImage(ScrollSO scroll)
     {
-        _zoomedSprite = zoomed;
-        blurredImage.GetComponent<Image>().sprite = _zoomedSprite;
+        _currentScroll = scroll;
+        blurredImage.GetComponent<Image>().sprite = _currentScroll.imageZoomed;
         rulers.SetActive(false);
         normalImage.SetActive(false);
         zoomedImageContainer.gameObject.SetActive(true);
+        cursor.gameObject.SetActive(true);
     }
 
     public void HideZoomedImage()
@@ -37,5 +55,18 @@ public class Game2Identify : MonoBehaviour
         rulers.SetActive(true);
         normalImage.SetActive(true);
         zoomedImageContainer.gameObject.SetActive(false);
+        cursor.gameObject.SetActive(false);
+    }
+
+    public void MoveCursor(int charIndex)
+    {
+        if (_currentScroll == null)
+        {
+            Debug.LogError("Scroll not assigned");
+            return;
+        }
+
+        Debug.Log(charIndex);
+        cursor.anchoredPosition = _currentScroll.cursorPositions[charIndex];
     }
 }

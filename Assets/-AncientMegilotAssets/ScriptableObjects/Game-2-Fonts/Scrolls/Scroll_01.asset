@@ -16,11 +16,60 @@ MonoBehaviour:
   location: "\u05DE\u05E2\u05E8\u05EA \u05E7\u05D5\u05DE\u05E8\u05D0\u05DF 4"
   catalogId: 4Q22 -4Q
   image: {fileID: 21300000, guid: bb87aa46cb539c74c94d16c3e5167bdd, type: 3}
-  imageZoomed: {fileID: 21300000, guid: b1ff625a1f742f14c8363cf70311e4f8, type: 3}
+  imageZoomed: {fileID: 1476446364441296703, guid: c4a5ea494059bb446bc17a15c77737da, type: 3}
+  cursorPositions:
+  - {x: 1218, y: 827}
+  - {x: 1193, y: 827}
+  - {x: 1174, y: 827}
+  - {x: 1156, y: 827}
+  - {x: 1137, y: 827}
+  - {x: 1125, y: 827}
+  - {x: 1113, y: 827}
+  - {x: 1093, y: 827}
+  - {x: 1079, y: 827}
+  - {x: 1062, y: 827}
+  - {x: 1040, y: 827}
+  - {x: 1020, y: 827}
+  - {x: 1009, y: 827}
+  - {x: 990, y: 827}
+  - {x: 976, y: 827}
+  - {x: 946, y: 827}
+  - {x: 927, y: 827}
+  - {x: 915, y: 827}
+  - {x: 903, y: 827}
+  - {x: 890, y: 827}
+  - {x: 869, y: 827}
+  - {x: 845, y: 827}
+  - {x: 821, y: 827}
+  - {x: 804, y: 827}
+  - {x: 788, y: 827}
+  - {x: 768, y: 827}
+  - {x: 755, y: 827}
+  - {x: 738, y: 827}
+  - {x: 724, y: 827}
+  - {x: 710, y: 827}
+  - {x: 699, y: 827}
+  - {x: 686, y: 827}
+  - {x: 665, y: 827}
+  - {x: 654, y: 827}
+  - {x: 640, y: 827}
+  - {x: 628, y: 827}
+  - {x: 614, y: 827}
+  - {x: 594, y: 827}
+  - {x: 585, y: 827}
+  - {x: 576, y: 827}
+  - {x: 562, y: 827}
+  - {x: 546, y: 827}
+  - {x: 538, y: 827}
+  - {x: 523, y: 827}
+  - {x: 502, y: 827}
+  - {x: 489, y: 827}
+  - {x: 472, y: 827}
+  - {x: 452, y: 827}
   highlightPositions:
   - {x: 536, y: 324}
   correctScript: {fileID: 11400000, guid: d2b7924c62eca4b4e8c42c28860c4a6d, type: 2}
-  targetSentence: "\u05D9\u05D4\u05D5\u05D4 \u05D0\u05DC \u05DE\u05E9\u05D4 \u05DC\u05D0\u05DE\u05E8"
+  targetSentence: "\u05D9\u05D4\u05D5\u05D4 \u05D0\u05DC \u05DE\u05E9\u05D4 \u05DC\u05D0\u05DE\u05E8 \u05D0\u05E0\u05D9 \u05D9\u05D4\u05D5\u05D4 \u05D3\u05D1\u05E8 \u05D0\u05DC \u05E4\u05E8\u05E2\u05D4 \u05DE\u05DC\u05DB \u05DE\u05E6\u05E8\u05D9\u05DE"
   targetWordsPosAndSize:
-  - {x: 157, y: 82, z: 595, w: 46}
+  - {x: 391, y: 83, z: 816, w: 46}
   _json: {fileID: 4900000, guid: 2ee6beadb8d2c0549909fb5a224ea648, type: 3}

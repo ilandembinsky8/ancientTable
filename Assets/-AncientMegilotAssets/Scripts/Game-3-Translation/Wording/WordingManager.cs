@@ -17,6 +17,7 @@ public class WordingManager : MonoBehaviour
 
     //events
     public event Action OnAllSentencesCompleted;
+    public static event Action<int> OnLetterSlotChange;
 
     //properties
     public static WordingManager Instance { get; private set; }
@@ -161,6 +162,7 @@ public class WordingManager : MonoBehaviour
             bool hasInput = i < _entered.Count;
             _slots[i].Display(hasInput ? _entered[i] : "", hasInput && _entered[i] == _expected[i]);
         }
+        OnLetterSlotChange.Invoke(_entered.Count);
     }
 
     public void ClearWord()
