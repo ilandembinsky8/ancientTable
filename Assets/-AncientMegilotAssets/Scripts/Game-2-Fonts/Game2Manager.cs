@@ -60,7 +60,7 @@ public class Game2Manager : GameManagerBase
         keyboardOverlay.SetActive(false);
         game2Identify.HideZoomedImage();
         fontScrollHandler.HideHighlights();
-        if (fontWheel != null) fontWheel.ClearSelection();
+        if (fontWheel != null) fontWheel.ResetToStart(); // the font list opens from its first row again
         SetMagnifier(true);
     }
 

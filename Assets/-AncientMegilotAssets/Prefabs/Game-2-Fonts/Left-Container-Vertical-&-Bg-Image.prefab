@@ -726,6 +726,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _startCentered: 1
+  _startItem: {fileID: 3656393959000961501}
   _snapToCenter: 1
   _snapSpeed: 12
   _snapVelocity: 60

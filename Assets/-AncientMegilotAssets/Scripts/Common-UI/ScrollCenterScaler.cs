@@ -36,6 +36,8 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
     [Header("Snap & Select")]
     [Tooltip("Open the list scrolled to its middle item.")]
     [SerializeField] bool _startCentered = true;
+    [Tooltip("Optional. The row sitting in the mark when the list opens and after Reset To Start. Overrides Start Centered.")]
+    [SerializeField] RectTransform _startItem;
     [SerializeField] bool _snapToCenter = true;
     [Tooltip("How fast the list slides into place.")]
     [SerializeField] float _snapSpeed = 12f;
@@ -51,6 +53,9 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
     readonly Vector3[] _corners = new Vector3[4];
     int _paddedChildCount = -1;
     bool _centeredOnce;
+    bool _hasStartPosition;
+    bool _startItemPlaced;
+    Vector2 _startPosition;
     bool _dragging;
     bool _userMoved;
     float _lastInputTime;
@@ -89,6 +94,12 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
         RectTransform content = _scrollRect.content;
         RectTransform viewport = _scrollRect.viewport;
 
+        if (!_hasStartPosition)
+        {
+            _startPosition = content.anchoredPosition;
+            _hasStartPosition = true;
+        }
+
         if (_loop)
         {
             if (_loopItems == null && !InitLoop(content, viewport)) return;
@@ -105,6 +116,13 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             _scrollRect.verticalNormalizedPosition = 0.5f;
             _centeredOnce = true;
+        }
+
+        if (_startItem != null && !_startItemPlaced)
+        {
+            if (!_loop) LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            PlaceInMark(_startItem, content);
+            _startItemPlaced = true;
         }
 
         viewport.GetWorldCorners(_corners);
@@ -192,6 +210,27 @@ public class ScrollCenterScaler : MonoBehaviour, IBeginDragHandler, IEndDragHand
             ExecuteEvents.Execute(_selected.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.deselectHandler);
         _selected = null;
         _userMoved = false;
+    }
+
+    // Puts the list back where it opened (or Start Item in the mark) and forgets the chosen item.
+    public void ResetToStart()
+    {
+        ClearSelection();
+        _scrollRect.StopMovement();
+        _dragging = false;
+        if (_hasStartPosition) _scrollRect.content.anchoredPosition = _startPosition;
+        _centeredOnce = false; // without Loop, Start Centered places it again
+        _startItemPlaced = false; // Start Item, if set, is placed in the mark on the next frame
+    }
+
+    // Moves the list so the item's center sits on the mark.
+    void PlaceInMark(RectTransform item, RectTransform content)
+    {
+        float markLocal = content.InverseTransformPoint(new Vector3(0f, MarkWorldY(), 0f)).y;
+        int loopIndex = _loopItems != null ? System.Array.IndexOf(_loopItems, item) : -1;
+        float itemY = (loopIndex >= 0 ? _loopBaseY[loopIndex] : item.localPosition.y) + item.rect.center.y;
+        content.position += content.TransformVector(new Vector3(0f, markLocal - itemY, 0f));
+        _scrollRect.velocity = Vector2.zero;
     }
 
     // Freezes the first layout and takes over row placement, copying the rows until they
