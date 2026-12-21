@@ -6,16 +6,18 @@ using UnityEngine.UI;
 
 // Fills a font item on Start from the ScriptTypeSO whose id matches _scriptTypeId.
 // Chosen by the wheel (ScrollCenterScaler) when it snaps into the center mark, not by clicking:
-// fires On Selected (e.g. FontScrollHandler.CheckScript). While over the mark it hides its own
-// background, so the fixed gold mark behind the list shows through, and switches to the Center colors.
+// fires On Selected (e.g. FontScrollHandler.CheckScript). The gold center mark sits in front of the list:
+// the rows pass below it, and a gold copy of each row (CenterMarkOverlay) shows the part under the mark.
 // The name and glyph grow as the row nears the mark (Size by distance); the card itself keeps its size.
-public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler, ICenterMarkHandler, ICenterDistanceHandler
+public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler, ICenterDistanceHandler
 {
     [SerializeField] UnityEvent<ScriptTypeSO> _onSelected;
 
     [Header("Highlight")]
-    [Tooltip("Hidden while the item is over the center mark.")]
+    [Tooltip("Hidden on the gold copy.")]
     [SerializeField] Image _background;
+    [Tooltip("Gold mark in front of the list. Gets a gold copy of this row.")]
+    [SerializeField] CenterMarkOverlay _centerOverlay;
 
     [Header("Data")]
     [SerializeField] Game2ContentSO _content;
@@ -31,7 +33,7 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler,
     [Tooltip("Largest glyph size. Bigger glyphs shrink to fit, keeping their proportions.")]
     [SerializeField] Vector2 _glyphMaxSize = new Vector2(117f, 28f);
 
-    [Header("Center colors (while over the mark)")]
+    [Header("Center colors (the gold copy)")]
     [SerializeField] Color _centerTextColor = new Color(0.969f, 0.910f, 0.741f);
     [SerializeField] Color _centerGlyphColor = new Color(0.976f, 0.847f, 0.525f);
 
@@ -46,21 +48,45 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler,
     [SerializeField] float _minGap = 8f;
 
     float _distance = -1f;
-    Color _normalTextColor;
-    Color _normalGlyphColor;
-    bool _overMark;
+    bool _isCopy;
 
     public ScriptTypeSO ScriptType { get; private set; }
 
-    void Awake()
-    {
-        if (_nameText != null) _normalTextColor = _nameText.color;
-        if (_glyph != null) _normalGlyphColor = _glyph.color;
-    }
-
     void Start()
     {
+        if (_isCopy) return;
         Load(_scriptTypeId);
+        if (_centerOverlay != null) _centerOverlay.Register(this);
+    }
+
+    void OnDestroy()
+    {
+        if (!_isCopy && _centerOverlay != null) _centerOverlay.Unregister(this);
+    }
+
+    // Turns this object into the gold copy shown inside the center mark.
+    public void MakeCenterCopy()
+    {
+        _isCopy = true;
+        if (_background != null) _background.enabled = false;
+        if (_nameText != null) _nameText.color = _centerTextColor;
+        if (_glyph != null) _glyph.color = _centerGlyphColor;
+    }
+
+    // Called on the gold copy each frame: same name, glyph and sizes as its row.
+    public void CopyLookFrom(ScriptTypeButton row)
+    {
+        if (_nameText != null && row._nameText != null)
+        {
+            if (_nameText.text != row._nameText.text) _nameText.text = row._nameText.text;
+            _nameText.rectTransform.localScale = row._nameText.rectTransform.localScale;
+        }
+        if (_glyph != null && row._glyph != null)
+        {
+            _glyph.sprite = row._glyph.sprite;
+            _glyph.rectTransform.sizeDelta = row._glyph.rectTransform.sizeDelta;
+            _glyph.rectTransform.localScale = row._glyph.rectTransform.localScale;
+        }
     }
 
     public void OnSelect(BaseEventData eventData)
@@ -69,17 +95,6 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler,
     }
 
     public void OnDeselect(BaseEventData eventData) { }
-
-    public void OnCenterMarkEnter() { SetOverMark(true); }
-
-    public void OnCenterMarkExit() { SetOverMark(false); }
-
-    void SetOverMark(bool over)
-    {
-        _overMark = over;
-        if (_background != null) _background.enabled = !over;
-        ApplyColors();
-    }
 
     public void OnCenterDistance(float distance)
     {
@@ -111,12 +126,6 @@ public class ScriptTypeButton : MonoBehaviour, ISelectHandler, IDeselectHandler,
             if (g.rect.width > 0f) glyphScale = Mathf.Min(glyphScale, room / g.rect.width);
             g.localScale = Vector3.one * Mathf.Max(0f, glyphScale);
         }
-    }
-
-    void ApplyColors()
-    {
-        if (_nameText != null) _nameText.color = _overMark ? _centerTextColor : _normalTextColor;
-        if (_glyph != null) _glyph.color = _overMark ? _centerGlyphColor : _normalGlyphColor;
     }
 
     // Sprite pixels x scale, shrunk to fit the max size. Keeps the sprite's proportions.
