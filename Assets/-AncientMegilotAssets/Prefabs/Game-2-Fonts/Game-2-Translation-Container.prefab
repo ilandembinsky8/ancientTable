@@ -1629,6 +1629,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3040635661436408145, guid: 14367e9282e75f74ab69c947ab6be935, type: 3}
+      propertyPath: wordingBackground
+      value: 
+      objectReference: {fileID: 2592894669780621481}
+    - target: {fileID: 3040635661436408145, guid: 14367e9282e75f74ab69c947ab6be935, type: 3}
       propertyPath: greekKeyboard
       value: 
       objectReference: {fileID: 4912578307025639563}

@@ -8,6 +8,8 @@ public class LetterSlot : MonoBehaviour
     [SerializeField] private TextMeshProUGUI characterText;
     [SerializeField] private Image underline;
     [SerializeField] private LayoutElement layout;
+    [SerializeField] private Image caret;
+    [SerializeField] private float caretOffsetX = 20f;
 
     [Header("Colors")]
     [SerializeField] private Color correctColor;
@@ -19,10 +21,11 @@ public class LetterSlot : MonoBehaviour
         characterText.richText = false;
 
         underline.gameObject.SetActive(!isSpace);
-        //layout.preferredWidth = isSpace ? 24 : 44; //just default settings we did on the object itself already
-        layout.minWidth = isSpace ? 5 : 30;
-        layout.preferredWidth = isSpace ? 5 : 30;
+
+        layout.minWidth = 30;
+        layout.preferredWidth = 30;
         layout.flexibleWidth = 0;
+        caret.gameObject.SetActive(false);
     }
 
     public void Display(string value, bool correct)
@@ -32,5 +35,17 @@ public class LetterSlot : MonoBehaviour
 
         if (value == " " && !correct)
             characterText.text = "·";
+    }
+
+    public void SetCaret(bool active, bool rightToLeft)
+    {
+        caret.gameObject.SetActive(active);
+
+        if (!active)
+            return;
+
+        Vector2 position = caret.rectTransform.anchoredPosition;
+        position.x = rightToLeft ? caretOffsetX : -caretOffsetX;
+        caret.rectTransform.anchoredPosition = position;
     }
 }

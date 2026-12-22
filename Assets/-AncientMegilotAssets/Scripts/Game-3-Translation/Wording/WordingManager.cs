@@ -8,12 +8,19 @@ using UnityEngine.UI;
 public class WordingManager : MonoBehaviour
 {
     [Header("Display")]
-    [SerializeField] private Transform slotsParent;
+    [SerializeField] private RectTransform slotsParent;
     [SerializeField] private LetterSlot slotPrefab;
+    [SerializeField] private HorizontalLayoutGroup rowPrefab;
+    [SerializeField] private RectTransform wordingBackground;
 
     [Header("Keyboards")]
     [SerializeField] private GameObject hebrewKeyboard;
     [SerializeField] private GameObject greekKeyboard;
+
+    [Header("Layout")]
+    [SerializeField] private float characterWidth = 30f;
+    [SerializeField] private float spaceWidth = 30f;
+    [SerializeField] private float spaceSpacing = 5f;
 
     //events
     public event Action OnAllSentencesCompleted;
@@ -28,7 +35,7 @@ public class WordingManager : MonoBehaviour
     //private variables
     private readonly List<LetterSlot> _slots = new List<LetterSlot>();
     private readonly List<string> _entered = new List<string>();
-    private readonly List<GameObject> _gaps = new List<GameObject>();
+    private readonly List<HorizontalLayoutGroup> _rows = new List<HorizontalLayoutGroup>();
 
     private List<string> _expected = new List<string>();
     private bool _transitioning;
@@ -60,11 +67,19 @@ public class WordingManager : MonoBehaviour
             if (_entered.Count >= _expected.Count)
                 break;
 
+            // Automatically fill expected spaces.
+            if (element != " ")
+            {
+                while (_entered.Count < _expected.Count && _expected[_entered.Count] == " ")
+                    _entered.Add(" ");
+            }
+
+            if (_entered.Count >= _expected.Count)
+                break;
+
             _entered.Add(element);
         }
-
         RefreshDisplay();
-        //CheckAnswer(); //We can keep it as a comment or enable it if we want to make it work automatically to check after each word if we did spell out like we should have or not
     }
 
     public void DeleteLast()
@@ -72,7 +87,16 @@ public class WordingManager : MonoBehaviour
         if (_transitioning || _entered.Count == 0)
             return;
 
-        _entered.RemoveAt(_entered.Count - 1);
+        //skip the spaces
+        while (_entered.Count > 0 && _entered[_entered.Count - 1] == " " && _expected[_entered.Count - 1] == " ")
+        {
+            _entered.RemoveAt(_entered.Count - 1);
+        }
+
+        //and then remove the last character
+        if (_entered.Count > 0)
+            _entered.RemoveAt(_entered.Count - 1);
+
         RefreshDisplay();
     }
 
@@ -126,60 +150,111 @@ public class WordingManager : MonoBehaviour
 
     private void ApplyWritingDirection()
     {
-        bool rightToLeft = _currentLanguage == WordingLanguage.Hebrew;
-        int position = 0;
-
-        for (int i = 0; i < _slots.Count; i++)
-        {
-            _slots[i].transform.SetSiblingIndex(rightToLeft ? 0 : position);
-            position++;
-
-            if (i < _slots.Count - 1 &&
-                _expected[i] != " " && _expected[i + 1] != " ")
-            {
-                GameObject gap = _gaps[CountGapsBefore(i)];
-                gap.transform.SetSiblingIndex(rightToLeft ? 0 : position);
-                position++;
-            }
-        }
+        foreach (var row in _rows)
+            row.reverseArrangement = _currentLanguage == WordingLanguage.Hebrew;
     }
 
-    private int CountGapsBefore(int index)
+    private void BuildRows()
     {
-        int count = 0;
+        var column = slotsParent.GetComponent<VerticalLayoutGroup>();
+        float available = slotsParent.rect.width - column.padding.horizontal - rowPrefab.padding.horizontal;
+        float spacing = rowPrefab.spacing;
+        //the layout group adds some space on both sides of the interior space, so we need to add that to the width of the space itself
+        float blankWidth = Mathf.Max(0, spaceWidth + 2 * (spaceSpacing - spacing));
+        var row = AddRow();
+        float used = 0;
+        int pendingSpaces = 0;
 
-        for (int i = 0; i < index; i++)
-            if (_expected[i] != " " && _expected[i + 1] != " ")
-                count++;
+        for (int i = 0; i < _expected.Count; i++)
+        {
+            bool space = _expected[i] == " ";
+            if (!space)
+            {
+                bool wordStart = i == 0 || pendingSpaces > 0;
+                float needed = wordStart ? GetWordWidth(i) : characterWidth;
+                float gap = spacing + pendingSpaces * (blankWidth + spacing);
+                if (used > 0 && used + gap + needed > available)
+                {
+                    row = AddRow();
+                    used = 0;
+                }
 
-        return count;
+                //keep wrap spaces in the answer, but omit them from both row edges
+                if (used > 0)
+                {
+                    for (int j = i - pendingSpaces; j < i; j++)
+                        _slots[j].gameObject.SetActive(true);
+
+                    used += gap;
+                }
+                pendingSpaces = 0;
+                used += characterWidth;
+            }
+
+            LetterSlot slot = Instantiate(slotPrefab, row.transform);
+            slot.Initialize(space);
+            var layout = slot.GetComponent<LayoutElement>();
+            layout.minWidth = layout.preferredWidth = space ? blankWidth : characterWidth;
+            _slots.Add(slot);
+            if (space)
+            {
+                slot.gameObject.SetActive(false);
+                pendingSpaces++;
+            }
+        }
+
+        ApplyWritingDirection();
+        float height = _rows.Count * rowPrefab.GetComponent<LayoutElement>().preferredHeight + (_rows.Count - 1) * column.spacing + column.padding.vertical;
+        SetPanelHeight(height);
+    }
+
+    private HorizontalLayoutGroup AddRow()
+    {
+        var row = Instantiate(rowPrefab, slotsParent);
+        _rows.Add(row);
+        return row;
+    }
+
+    private void SetPanelHeight(float height)
+    {
+        //grow the panel by the differences between the new height and old one, multiplied by the pivot.y value (0 = bottom, 1 = top, 0.5 = center)
+        var panel = (RectTransform)transform;
+        float delta = height - panel.rect.height;
+        panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        panel.anchoredPosition += Vector2.up * (delta * panel.pivot.y);
+        if (wordingBackground != null)
+            wordingBackground.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
     }
 
     private void RefreshDisplay()
     {
+        int caretIndex = _entered.Count;
+
+        while (caretIndex < _slots.Count && (_expected[caretIndex] == " " || !_slots[caretIndex].gameObject.activeSelf))
+            caretIndex++;
+
         for (int i = 0; i < _slots.Count; i++)
         {
             bool hasInput = i < _entered.Count;
             _slots[i].Display(hasInput ? _entered[i] : "", hasInput && _entered[i] == _expected[i]);
+
+            bool rightToLeft = _currentLanguage == WordingLanguage.Hebrew;
+            _slots[i].SetCaret(i == caretIndex, rightToLeft);
         }
-        OnLetterSlotChange.Invoke(_entered.Count);
+
+        OnLetterSlotChange?.Invoke(_entered.Count);
     }
 
     public void ClearWord()
     {
-        foreach (LetterSlot slot in _slots)
+        foreach (var row in _rows)
         {
-            slot.gameObject.SetActive(false);
-            Destroy(slot.gameObject);
+            row.gameObject.SetActive(false);
+            Destroy(row.gameObject);
         }
 
-        foreach (GameObject gap in _gaps)
-        {
-            gap.SetActive(false);
-            Destroy(gap);
-        }
-
-        _gaps.Clear();
+        _rows.Clear();
+        SetPanelHeight(rowPrefab.GetComponent<LayoutElement>().preferredHeight);
         _slots.Clear();
         _entered.Clear();
         _expected.Clear();
@@ -191,35 +266,14 @@ public class WordingManager : MonoBehaviour
     public void SetWord(string word)
     {
         ClearWord();
+
         if (string.IsNullOrWhiteSpace(word))
             return;
 
         CurrentSentence = word.Normalize(NormalizationForm.FormC);
         _expected = Split(CurrentSentence);
 
-        for (int i = 0; i < _expected.Count; i++)
-        {
-            bool isSpace = _expected[i] == " ";
-
-            LetterSlot slot = Instantiate(slotPrefab, slotsParent);
-            slot.Initialize(isSpace);
-            _slots.Add(slot);
-
-            // Add a gap only between two regular characters.
-            if (i < _expected.Count - 1 &&!isSpace && _expected[i + 1] != " ")
-            {
-                var gap = new GameObject("Letter Gap",typeof(RectTransform),typeof(LayoutElement));
-                gap.transform.SetParent(slotsParent, false);
-
-                var layout = gap.GetComponent<LayoutElement>();
-                layout.minWidth = 6;
-                layout.preferredWidth = 6;
-                layout.flexibleWidth = 0;
-
-                _gaps.Add(gap);
-            }
-        }
-        ApplyWritingDirection();
+        BuildRows();
         RefreshDisplay();
     }
 
@@ -232,5 +286,20 @@ public class WordingManager : MonoBehaviour
             result.Add(enumerator.GetTextElement());
 
         return result;
+    }
+
+    private float GetWordWidth(int startIndex)
+    {
+        int count = 0;
+
+        for (int i = startIndex; i < _expected.Count; i++)
+        {
+            if (_expected[i] == " ")
+                break;
+
+            count++;
+        }
+
+        return count * characterWidth + Mathf.Max(0, count - 1) * rowPrefab.spacing;
     }
 }
