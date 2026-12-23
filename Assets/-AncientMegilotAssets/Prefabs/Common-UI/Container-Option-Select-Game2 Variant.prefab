@@ -181,9 +181,29 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3550726327326439985, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3550726327326439985, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3550726327326439985, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
+      propertyPath: m_fontSizeMin
+      value: 16.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3550726327326439985, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: -7858879996194335378, guid: 3d8412415263fb641b6ba4500000d42f, type: 2}
+    - target: {fileID: 3550726327326439985, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3550726327326439985, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3635286027992644752, guid: 212ad174bf61df5458d25cf9c0628d5a, type: 3}
       propertyPath: _buttonText
       value: 
