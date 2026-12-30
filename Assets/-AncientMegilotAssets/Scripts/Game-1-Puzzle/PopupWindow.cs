@@ -34,6 +34,7 @@ public class PopupWindow : MonoBehaviour
     }
 
     public void SetButtonAction(UnityEngine.Events.UnityAction action) { _continueButton.onClick.AddListener(action); }
+    public void RemoveButtonAction(UnityEngine.Events.UnityAction action) { _continueButton.onClick.RemoveListener(action); }
 
     public void ActivatePopUp(string continueButtonText, string popupText, string scrollNameHeb, string scrollNameEng, string scrollTranslation
         , string scrollTranslationHeader, string scrollLanguageType, string scrollSiteLocation, string scrollHandwriting

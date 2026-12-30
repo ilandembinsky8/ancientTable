@@ -56,8 +56,8 @@ public class PuzzlePiece : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     {
         if (IsPlaced) return;
         bool pieceSuccessfullyPlaced = _board.TryPlace(this);
-        
-        if (!pieceSuccessfullyPlaced && _rect.localPosition.x > -150f)//hard coded distance left of the board to not reset ok pieces
+        if (!pieceSuccessfullyPlaced && 
+            (_rect.localPosition.x > -150f || _rect.localPosition.x < -800f || _rect.localPosition.y < -450f || _rect.localPosition.y > 450f))//hard coded blocker for pieces being dragged off screen
         {
             _rect.localPosition = _startPosition;
         }
