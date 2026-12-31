@@ -18,6 +18,7 @@ public class Game2Manager : GameManagerBase
     [SerializeField] WordingManager wordingManager;
 
     [SerializeField] Game2Identify game2Identify;
+    [SerializeField] SpeechBubbleManager speechBubbleManager;
     ScrollSO _currentScroll;
 
     protected override void OnEnable()
@@ -87,6 +88,7 @@ public class Game2Manager : GameManagerBase
         endScreenPopup.DeactivatePopUp();
         game2Identify.HideZoomedImage();
         fontScrollHandler.HideHighlights();
+        speechBubbleManager.HideAll();
     }
 
     public void StartIdentify() //show scroll, magnifier and font selector
@@ -94,6 +96,7 @@ public class Game2Manager : GameManagerBase
         _defaultMainIntroductionContainer.gameObject.SetActive(false);
         leftContainer.SetActive(true);
         _gameMainPrefab.SetActive(true);
+        speechBubbleManager.MoveGlassSB.Show();
     }
 
     public void StartTranslate() //show legend and segments to translate
@@ -102,6 +105,7 @@ public class Game2Manager : GameManagerBase
         SetMagnifier(false); // the lens is only for identifying the script
         fontScrollHandler.ShowHighlights();
         ShowLegend(_currentScroll.correctScript);
+        speechBubbleManager.CorrectFontSB.Show();
         //translationGameContainer.SetActive(true);
     }
 
@@ -131,6 +135,11 @@ public class Game2Manager : GameManagerBase
     public void RestartGame()
     {
         Start();
+    }
+
+    public void HandleWrongFont()
+    {
+        speechBubbleManager.WrongFontSB.Show();
     }
 
     void ShowLegend(ScriptTypeSO scriptType)
