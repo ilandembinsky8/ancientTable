@@ -25,7 +25,7 @@ public class PuzzlePiece : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
     private bool _isDragging;
 
-    public void Setup(PuzzleBoard board, RectTransform dragLayer, string pieceId, Sprite sprite,
+    public void Setup(PuzzleBoard board, RectTransform dragLayer, string pieceId, Sprite sprite, float scale,
                       Vector3 start, float startRotation, Vector3 target, float targetRotation)
     {
         _board = board;
@@ -34,7 +34,9 @@ public class PuzzlePiece : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
         // Show only this sprite's area of its texture, which may be a shared atlas.
         Texture2D fullTexture = sprite.texture;
-        Rect spriteArea = sprite.textureRect;
+        // Unity trims empty edges off textureRect, so step back to the full sprite area. Otherwise
+        // the trimmed picture is stretched to the full size and the pieces don't meet.
+        Rect spriteArea = new Rect(sprite.textureRect.position - sprite.textureRectOffset, sprite.rect.size);
         _image.texture = fullTexture;
         _image.uvRect = new Rect(
             spriteArea.x / fullTexture.width,
@@ -43,7 +45,7 @@ public class PuzzlePiece : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
             spriteArea.height / fullTexture.height);
 
         _rect.anchorMin = _rect.anchorMax = _rect.pivot = new Vector2(0.5f, 0.5f);
-        _rect.sizeDelta = sprite.rect.size; // 1:1, like the Figma
+        _rect.sizeDelta = sprite.rect.size * scale; // scale 1 = 1:1, like the Figma
         _startPosition = start;
         _rect.localPosition = _startPosition;
         _rect.localEulerAngles = new Vector3(0f, 0f, startRotation);

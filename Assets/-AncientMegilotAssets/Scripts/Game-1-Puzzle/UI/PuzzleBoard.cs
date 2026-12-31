@@ -110,7 +110,7 @@ public class PuzzleBoard : MonoBehaviour
                 PieceData piece = data.pieces[p];
                 PuzzlePiece instance = Instantiate(_piecePrefab, _pieceLayer);
                 instance.name = piece.pieceId;
-                instance.Setup(this, _pieceLayer, piece.pieceId, scroll.pieceSprites[p],
+                instance.Setup(this, _pieceLayer, piece.pieceId, scroll.pieceSprites[p], data.pieceScale,
                                FromFigma(_pieceLayer, piece.startPosition), piece.startRotation,
                                rt.localPosition + (Vector3)piece.endPosition, piece.endRotation);
                 _pieces.Add(instance);
