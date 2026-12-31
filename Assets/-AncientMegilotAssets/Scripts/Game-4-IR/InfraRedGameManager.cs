@@ -49,6 +49,7 @@ public class InfraRedGameManager : MonoBehaviour
     [Header("Events")]
     [SerializeField] private UnityEvent onScrollCompleted = new UnityEvent();
 
+    //private variables
     private ScrollScanData _currentScroll;
     private int _currentStageIndex;
     private float _timeInsideTarget;
@@ -213,9 +214,7 @@ public class InfraRedGameManager : MonoBehaviour
 
         scrollImage.sprite = _currentScroll.readableImage;
         TMP_Text resultLabel = resultsBody != null ? resultsBody : instructionText;
-        resultLabel.text = string.IsNullOrWhiteSpace(_currentScroll.resultsText)
-            ? "הסריקה הושלמה!"
-            : _currentScroll.resultsText;
+        resultLabel.text = string.IsNullOrWhiteSpace(_currentScroll.resultsText) ? "הסריקה הושלמה!" : _currentScroll.resultsText;
         SetResultContentVisible(true);
         winPanel.SetActive(true);
 
@@ -315,8 +314,23 @@ public class InfraRedGameManager : MonoBehaviour
 
     private void UpdateExposureStage()
     {
+        ScanStage stage = _currentScroll.stages[_currentStageIndex];
+
+        if (!stage.Matches(scanInput.Wavelength))
+        {
+            _state = ScanState.Wavelength;
+            _timeInsideTarget = 0f;
+
+            SetOverlayAlpha(0f);
+            stageOverlay.enabled = false;
+            exposurePopup.SetActive(false);
+
+            ShowCurrentInstruction();
+            return;
+        }
+
         float exposure = scanInput.Exposure;
-        ExposureBand target = _currentScroll.stages[_currentStageIndex].requiredExposure;
+        ExposureBand target = stage.requiredExposure;
         bool inTarget = ExposureBands.FromValue(exposure) == target;
 
         SetOverlayAlpha(inTarget ? 1f : GetExposureBlend(exposure, target));

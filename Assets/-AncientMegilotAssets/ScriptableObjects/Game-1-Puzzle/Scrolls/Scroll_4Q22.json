@@ -2,6 +2,7 @@
     "puzzleId": "Qumran4-A",
     "nameHebrew": "פליאו-שמות",
     "numberAndNameEnglish": "4Q22 - 4Q",
+    "pieceScale": 1.087,
     "pieces": [
         {
             "pieceId": "4Q22_fragment_01",
@@ -11,8 +12,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": -41.900001525878906,
-                "y": 258.0
+                "x": -44.9,
+                "y": 263.0
             },
             "endRotation": 0.0
         },
@@ -24,8 +25,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": 92.4000015258789,
-                "y": 279.0
+                "x": 92.4,
+                "y": 285.0
             },
             "endRotation": 0.0
         },
@@ -37,8 +38,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": 202.6999969482422,
-                "y": 260.0
+                "x": 203.7,
+                "y": 262.0
             },
             "endRotation": 0.0
         },
@@ -50,8 +51,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": -49.400001525878906,
-                "y": 74.0
+                "x": -49.4,
+                "y": 75.0
             },
             "endRotation": 0.0
         },
@@ -76,8 +77,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": 251.1999969482422,
-                "y": 52.5
+                "x": 249.2,
+                "y": 56.5
             },
             "endRotation": 0.0
         },
@@ -89,8 +90,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": -176.3000030517578,
-                "y": -18.5
+                "x": -175.3,
+                "y": -20.5
             },
             "endRotation": 0.0
         },
@@ -102,8 +103,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": -338.1000061035156,
-                "y": -118.0
+                "x": -338.1,
+                "y": -117.0
             },
             "endRotation": 0.0
         },
@@ -115,8 +116,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": -234.1999969482422,
-                "y": -63.0
+                "x": -233.2,
+                "y": -60.0
             },
             "endRotation": 0.0
         },
@@ -128,8 +129,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": 91.4000015258789,
-                "y": -67.0
+                "x": 84.4,
+                "y": -65.0
             },
             "endRotation": 0.0
         },
@@ -141,8 +142,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": -216.6999969482422,
-                "y": -304.5
+                "x": -213.7,
+                "y": -307.5
             },
             "endRotation": 0.0
         },
@@ -154,8 +155,8 @@
             },
             "startRotation": 0,
             "endPosition": {
-                "x": -72.4000015258789,
-                "y": -105.5
+                "x": 7.6,
+                "y": -202.5
             },
             "endRotation": 0.0
         }

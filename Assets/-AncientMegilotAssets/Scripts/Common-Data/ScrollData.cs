@@ -9,6 +9,7 @@ public class ScrollData
     public string puzzleId;              // מזהה של פאזל
     public string nameHebrew;            // שם מגילה בעברית
     public string numberAndNameEnglish;  // מספר ושם מגילה באנגלית
+    public float pieceScale = 1f;        // קנה מידה של תמונות החלקים (1 = גודל מקורי)
     public List<PieceData> pieces = new List<PieceData>(); // רשימה של חלקים
     public string site;                  // אתר
     public string period;                // תקופה

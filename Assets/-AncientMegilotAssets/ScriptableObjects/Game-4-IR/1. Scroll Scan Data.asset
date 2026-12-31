@@ -15,10 +15,10 @@ MonoBehaviour:
   scrollTitle: "\u05DE\u05D2\u05D9\u05DC\u05EA \u05EA\u05D4\u05D9\u05DC\u05D9\u05DD 5Q11"
   initialImage: {fileID: -7452135509482897759, guid: 2d872ab1f23b25e4591b8381cc5db3c8, type: 3}
   stageImages:
-  - {fileID: -7452135509482897759, guid: 2d872ab1f23b25e4591b8381cc5db3c8, type: 3}
   - {fileID: -48276499013468715, guid: 756d1bbb06a955a40a7e51b0b65df53b, type: 3}
   - {fileID: -8652341521556655943, guid: 4a3e7932a21d1604081397d03d7ade23, type: 3}
   - {fileID: 849104287933256062, guid: a41072ee49e86f349b6d53f515819891, type: 3}
+  - {fileID: 5827166052032723543, guid: e54431f35cfd3a64e8bb92a558dabccb, type: 3}
   readableImage: {fileID: 5827166052032723543, guid: e54431f35cfd3a64e8bb92a558dabccb, type: 3}
   stages:
   - stageName: Red

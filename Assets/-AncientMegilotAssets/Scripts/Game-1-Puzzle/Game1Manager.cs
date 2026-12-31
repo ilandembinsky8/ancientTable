@@ -69,8 +69,9 @@ public class Game1Manager : GameManagerBase
 
         if (_currentPuzzleIndex == 0)
         {
-            currentPopUpButtonText = POPUP_NEXT_BUTTON_TEXT;
             _currentPuzzleIndex++;
+            currentPopUpButtonText = POPUP_NEXT_BUTTON_TEXT;
+            _popupWindow.RemoveButtonAction(OnGameEnded);
         }
         else
         {
