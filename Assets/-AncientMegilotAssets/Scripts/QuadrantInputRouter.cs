@@ -59,18 +59,32 @@ public class QuadrantInputRouter : MonoBehaviour
             if (minigame == null || !minigame.isActiveAndEnabled) continue;
 
             RectTransform quadrantRect = minigame.GetComponent<RectTransform>();
+            Camera quadrantCamera = GetCanvasCamera(quadrantRect);
 
-            if (RectTransformUtility.RectangleContainsScreenPoint(quadrantRect, screenPosition))
+            // Each camera draws only its own part of the screen, so ignore presses outside it.
+            if (quadrantCamera != null && !quadrantCamera.pixelRect.Contains(screenPosition)) continue;
+
+            if (RectTransformUtility.RectangleContainsScreenPoint(quadrantRect, screenPosition, quadrantCamera))
             {
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(
                     quadrantRect,
                     screenPosition,
-                    null,
+                    quadrantCamera,
                     out Vector2 localPoint);
 
                 minigame.NotifyQuadrantPressed(localPoint, pointerId);
                 break;
             }
         }
+    }
+
+    // The camera that draws this object's canvas, or null for a Screen Space - Overlay canvas.
+    private static Camera GetCanvasCamera(RectTransform target)
+    {
+        Canvas canvas = target.GetComponentInParent<Canvas>();
+        if (canvas == null) return null;
+
+        canvas = canvas.rootCanvas;
+        return canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
     }
 }
