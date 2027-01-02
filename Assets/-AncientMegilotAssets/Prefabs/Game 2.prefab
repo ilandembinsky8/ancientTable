@@ -145,6 +145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb31d4b1ff5a08345a872a18183206c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeechBubbleManager
+  context: {fileID: 3177959942050623223}
   speechBubblePrefab: {fileID: 0}
   speechBubbles:
   - {fileID: 1678477180164874071}
@@ -637,6 +638,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1588045320363474357, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
+      propertyPath: context
+      value: 
+      objectReference: {fileID: 3177959942050623223}
     - target: {fileID: 1864183455126305921, guid: e3755938a93ce2b43a5cb118851be830, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
@@ -1683,6 +1688,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5850228836895020941}
     m_Modifications:
+    - target: {fileID: 869681886102890661, guid: 9cdd050441fb7cb45a7901c7f31aa071, type: 3}
+      propertyPath: context
+      value: 
+      objectReference: {fileID: 3177959942050623223}
     - target: {fileID: 1438117377631060780, guid: 9cdd050441fb7cb45a7901c7f31aa071, type: 3}
       propertyPath: _onWrong.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -1851,6 +1860,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4aab1b60676d1f14a856fb7a0feb6ce8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollMagnifier
+--- !u!114 &7101637175722212797 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5448753896779140102, guid: 9cdd050441fb7cb45a7901c7f31aa071, type: 3}
+  m_PrefabInstance: {fileID: 2959931131298492859}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e151c440a22988546856d6077657b1dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightsManager
 --- !u!1001 &4350056676328094336
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4298,6 +4318,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8466408465646495452, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
       insertIndex: 1
       addedObject: {fileID: 2269972190746802765}
+    - targetCorrespondingSourceObject: {fileID: 8466408465646495452, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 3177959942050623223}
   m_SourcePrefab: {fileID: 100100000, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}
 --- !u!224 &203523750527503128 stripped
 RectTransform:
@@ -4375,6 +4398,20 @@ MonoBehaviour:
   wordingManager: {fileID: 2103388265520122096}
   game2Identify: {fileID: 2666820094699215134}
   speechBubbleManager: {fileID: 304153584087090048}
+--- !u!114 &3177959942050623223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4254769645344019649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3c474aaca147d04db4992e3c1cb3e4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game2Context
+  wordingManager: {fileID: 2103388265520122096}
+  highlightsManager: {fileID: 7101637175722212797}
 --- !u!224 &5850228836895020941 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2253334693199979920, guid: d687f75797bb0bd488717fd9fe417c2c, type: 3}

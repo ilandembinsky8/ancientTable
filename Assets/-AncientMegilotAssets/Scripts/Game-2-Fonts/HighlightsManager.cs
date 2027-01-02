@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class HighlightsManager : MonoBehaviour
 {
-    public static event Action<Vector2> OnHighlightPlaced;
+    public event Action<Vector2> OnHighlightPlaced;
     [SerializeField] Highlight highlightPrefab;
 
     [SerializeField] Vector2[] highlightPositions;

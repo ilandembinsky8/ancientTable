@@ -5,28 +5,29 @@ using UnityEngine;
 public class KeyboardManager : MonoBehaviour
 {
     [Header("Regular Letter Keys Only")]
+    [SerializeField] private WordingManager wordingManager;
     [SerializeField] private List<KeyboardChar> keyboardChars;
     [SerializeField] private TMP_FontAsset keyboardFont;
     [SerializeField] private float fontSize = 60;
 
     public void Append(string value)
     {
-        WordingManager.Instance.Append(value);
+        wordingManager.Append(value);
     }
 
     public void DeleteLast()
     {
-        WordingManager.Instance.DeleteLast();
+        wordingManager.DeleteLast();
     }
 
     public void Clear()
     {
-        WordingManager.Instance.Clear();
+        wordingManager.Clear();
     }
 
     public void CheckAnswer()
     {
-        WordingManager.Instance.CheckAnswer();
+        wordingManager.CheckAnswer();
     }
 
     private void OnValidate()

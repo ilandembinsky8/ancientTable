@@ -9,6 +9,7 @@ public class SpeechBubbleManager : MonoBehaviour
     const string WRONG_FONT = "הכתב שנבחר אינו תואם לממצא. בחנו שוב את צורת האותיות על המגילה, ובחרו בסרגל המתאים";
     const string CORRECT_FONT = "הכתב שנבחר תואם לממצא. כעת פענחו את הכתוב במגילה.";
 
+    [SerializeField] Game2Context context;
     [SerializeField] SpeechBubble speechBubblePrefab;
     [SerializeField] SpeechBubble[] speechBubbles;
 
@@ -18,26 +19,25 @@ public class SpeechBubbleManager : MonoBehaviour
 
     private void OnEnable()
     {
-        HighlightsManager.OnHighlightPlaced += OnHighlightPlaced;
+        context.HighlightsManager.OnHighlightPlaced += OnHighlightPlaced;
+        context.OnQuadrantPressed += HandleQuadrantPressed;
     }
 
     private void OnDisable()
     {
-        HighlightsManager.OnHighlightPlaced -= OnHighlightPlaced;
-    }
-
-    void Update()
-    {
-        if (Pointer.current.press.wasPressedThisFrame)
-        {
-            HideAll();
-        }
+        context.HighlightsManager.OnHighlightPlaced -= OnHighlightPlaced;
+        context.OnQuadrantPressed -= HandleQuadrantPressed;
     }
 
     private void OnHighlightPlaced(Vector2 position)
     {
         CorrectFontSB.MoveTo(position * new Vector2(1, -1) + new Vector2(501, -92));
         CorrectFontSB.Show();
+    }
+
+    private void HandleQuadrantPressed(Vector2 _, int __)
+    {
+        HideAll();
     }
 
     public void HideAll()

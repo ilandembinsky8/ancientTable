@@ -7,23 +7,25 @@ public class LegendKey : MonoBehaviour
     private WordingLanguage language;
     private int id;
     private string letter = string.Empty;
+    private Game2Context context;
 
-    public void Init(WordingLanguage lng, int letterIndex, Sprite sprite)
+    public void Init(WordingLanguage lng, int letterIndex, Sprite sprite, Game2Context context)
     {
         language = lng;
         id = letterIndex;
         graphic.sprite = sprite;
+        this.context = context;
     }
 
     public void HandleClick()
     {
         if (letter == string.Empty)
             letter = Alphabet.GetLetter(language, id).ToString();
-        if (WordingManager.Instance == null)
+        if (context == null || context.WordingManager == null)
         {
             Debug.LogError("wording manager is null");
             return;
         }
-        WordingManager.Instance.Append(letter);
+        context.WordingManager.Append(letter);
     }
 }

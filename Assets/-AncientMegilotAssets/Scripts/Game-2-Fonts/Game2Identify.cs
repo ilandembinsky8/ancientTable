@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class Game2Identify : MonoBehaviour
 {
+    [SerializeField] Game2Context context;
     [SerializeField] GameObject rulers;
     [SerializeField] GameObject normalImage;
     [SerializeField] Transform zoomedImageContainer;
@@ -14,12 +15,12 @@ public class Game2Identify : MonoBehaviour
 
     private void OnEnable()
     {
-        WordingManager.OnLetterSlotChange += MoveCursor;
+        context.WordingManager.OnLetterSlotChange += MoveCursor;
     }
 
     private void OnDisable()
     {
-        WordingManager.OnLetterSlotChange -= MoveCursor;
+        context.WordingManager.OnLetterSlotChange -= MoveCursor;
     }
 
     public void HighlightWords()

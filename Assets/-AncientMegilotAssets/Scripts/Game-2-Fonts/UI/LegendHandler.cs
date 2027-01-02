@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class LegendHandler : MonoBehaviour
 {
+    [SerializeField] Game2Context context;
     [SerializeField] Transform gridContainer;
     [SerializeField] LegendKey legendButtonPrefab;
     [SerializeField] TextMeshProUGUI fontDisplayNameText;
@@ -18,8 +19,8 @@ public class LegendHandler : MonoBehaviour
 
         for (int i = 0; i < scriptType.legend.letterSprites.Count; i++)
         {
-            LegendKey lk = Instantiate(legendButtonPrefab, gridContainer);
-            lk.Init(scriptType.legend.language, i + 1, scriptType.legend.letterSprites[i]);
+            LegendKey legendKey = Instantiate(legendButtonPrefab, gridContainer);
+            legendKey.Init(scriptType.legend.language, i + 1, scriptType.legend.letterSprites[i], context);
         }
     }
 }

@@ -24,10 +24,9 @@ public class WordingManager : MonoBehaviour
 
     //events
     public event Action OnAllSentencesCompleted;
-    public static event Action<int> OnLetterSlotChange;
+    public event Action<int> OnLetterSlotChange;
 
     //properties
-    public static WordingManager Instance { get; private set; }
     public string CurrentSentence { get; private set; } = "";
     public IReadOnlyList<string> ExpectedCharacters => _expected;
     public IReadOnlyList<string> EnteredCharacters => _entered;
@@ -40,22 +39,6 @@ public class WordingManager : MonoBehaviour
     private List<string> _expected = new List<string>();
     private bool _transitioning;
     private WordingLanguage _currentLanguage;
-
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
-    }
-
-    private void OnDestroy()
-    {
-        if (Instance == this)
-            Instance = null;
-    }
 
     public void Append(string value)
     {
